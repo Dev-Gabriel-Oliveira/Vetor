@@ -78,7 +78,7 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 18px;
-    flex-wrap: 16px;
+    flex-wrap: nowrap;
 }
 
 .titulo-card{
@@ -172,7 +172,7 @@
     color: #718078;
 }
 
-.lista-categorias{
+.lista-categoria{
     list-style: none;
     flex:0 1 340px;
     min-width: 0;
@@ -256,8 +256,25 @@
 }
 
 @media (max-width: 600px) {
-    .categoria-conteudo { flex-direction: column; }
+    .categoria-conteudo { flex-direction: column; gap: 24px;}
     .lista-categorias { width: 100%; }
+
+    .area-rosca{
+        width: 190px;
+        height: 190px;
+    }
+
+    .lista-categoria{
+        flex: none;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .lista-categoria li {
+        grid-template-columns: 10px 1fr auto auto;
+        font-size: 14px;
+        gap: 10px;
+    }
 
     .ranking li {
         grid-template-columns: 36px 1fr auto;

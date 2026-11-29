@@ -53,7 +53,7 @@ const dadosResumoFinanceiro = {
     datasets: [
         {
             label: "Entradas",
-            data: [2000, 3800, 3000, 4100, 4000, 4000, 4900],
+            data: [2000, 3800, 3000, 4100, 4000,],
             borderColor: "#166534",
             backgroundColor: "rgba(22, 101, 52, 0.25)",
             tension: 0.4,
@@ -63,10 +63,10 @@ const dadosResumoFinanceiro = {
 
         {
             label: "Saídas",
-            data: [1200, 1100, 1900, 2100, 1400, 2100, ],
+            data: [1200, 1100, 1900, 2100, 1400,],
             borderColor: "#86d19a",
             backgroundColor: "rgba(134, 209, 154, 0.5)",
-            tensio: 0.4,
+            tension: 0.4,
             pointRadius:3 ,
             fill: true
         }

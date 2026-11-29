@@ -17,7 +17,7 @@
     gap: 10px;
 }
 
-.butao-nova-movimentacao{
+.botao-nova-movimentacao{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -91,7 +91,7 @@
     cursor: pointer;
 }
 
-.seta.select{
+.seta-select{
     width: 18px;
     height: 18px;
     color: #719078;
@@ -276,12 +276,12 @@
     border-top: 1px solid #edf0ee;
 }
 
-.contador-movimentacoes {
+.contador-movimentacao {
     font-size: 12px;
     
 }
 
-.contatador-movimentacoes strong{
+.contatador-movimentacao strong{
     font-weight: 600;
 }
 
@@ -315,44 +315,32 @@
 
 /* resposividade */
 
-@media (max-width: 1200px) {
-
-    .sidebar {
-        display: none;
-    }
-
-    .botao-menu-mobile {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .indicadores-movimentacoes {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .barra-filtros {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    
-    .movimentacoes-cabecalho{
-        gap: 35px;
-    }
-}
-
 @media (max-width: 768px) {
 
     .movimentacoes-cabecalho {
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 16px;
+    }
+    
+    .botao-menu-mobile{
+        flex-shrink: 0;
+    }
+
+    .cabecalho-texto{
+        flex: 1;
+        min-width: 0;
     }
 
     .cabecalho-texto h1 {
-        font-size: 22px;
+        font-size: 26px;
     }
 
     .cabecalho-texto p {
         font-size: 13px;
+    }
+
+    .cabecalho-acoes, .nova-movimentacao, .botao-nova-movimentacao{
+        width: 100%;
     }
 
     .butao-nova-movimentacao {

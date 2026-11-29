@@ -119,7 +119,7 @@ const graficoAnalise = new Chart(canvasAnalise, {
         datasets:{
             bar: {
                 barPercentage: 0.8,
-                caregoryPercentage: 0.8
+                categoryPercentage: 0.8
             }
         },
 

@@ -38,11 +38,11 @@ body{
 }
 
 .positivo{
-    color: green;
+    color: var(--cor-receita);
 }
 
 .negativo{
-    color: red;
+    color: var(--cor-despesa);
 }
 
 .layout{
@@ -431,7 +431,18 @@ body{
 
 @media (max-width: 1200px) {
    .sidebar{
-    display: none;
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3 ease;
+   }
+
+   .sidebar.aberta{
+    transform: translateX(0);
    }
 
    .resumo-financeiro{
@@ -473,12 +484,35 @@ body{
     .data-atual{
         white-space: nowrap;
     }
+
+    .movimentacoes-cabecalho{
+        justify-content: flex-start;
+        gap: 12px;
+        min-width: 0;
+    }
 }
 
 @media (max-width:768px){
+
+    .cabecalho-dashboard{
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .botao-menu-mobile{
+        flex-shrink: 0;
+    }
     
     .cabecalho-texto{
+        flex: 1;
         min-width: 0;
+    }
+   
+    .titulo-dashboard{
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 
     .resumo-financeiro{
@@ -486,8 +520,7 @@ body{
     }
 
     .cabecalho-texto h1{
-        font-size: 21px;
-        overflow-wrap: break-word;
+        font-size: 26px;
     }
 
     .indicadores-financeiros{
@@ -506,6 +539,12 @@ body{
         width: 38px;
         height: 38px;
     }
+
+    .periodo-select{
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+    }
 }
 
 
@@ -519,8 +558,10 @@ body{
     }
 
     .cabecalho-movimentacoes{
-        align-items: flex-start;
         gap: 12px;
+        justify-content: center;
+        align-items: center;
+        min-width: 0;
     }
 
     .cabecalho-movimentacoes h2 {
