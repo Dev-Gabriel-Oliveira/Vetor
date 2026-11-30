@@ -1,16 +1,18 @@
 .periodo-select{
     display: flex;
     align-items: center;
-    height: 50px;
-    min-width: 200px;
+    height: 46px;
     padding: 0 16px;
     background-color: var(--cor-branca);
     box-shadow: 0 2px 10px rgba(23, 43, 37, 0.15); ;
     border-radius: 14px;
-    gap: 10px;
     border: none;
+    gap: 10px;
 }
-
+.periodo-select svg{
+    flex-shrink: 0;
+    width: 18;
+}
 .periodo-select select:focus{
     outline: none;
     box-shadow: none;
@@ -240,58 +242,4 @@
     height: 100%;
     border-radius: 999px;
     background: var(--cor-primaria);
-}
-
-/* resposividade -------------------------------------------- */
-
-@media (max-width: 1400px) {
-    .area-rosca { width: 170px; height: 170px; }
-    .categoria-conteudo { gap: 16px; }
-    .lista-categoria li { font-size: 13px; grid-template-columns: 10px 1fr auto 36px; }
-    .rosca-centro strong { font-size: 15px; }
-}
-
-@media (max-width: 1200px) {
-    .relatorios-graficos { grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (max-width: 600px) {
-    .categoria-conteudo { flex-direction: column; gap: 24px;}
-    .lista-categorias { width: 100%; }
-
-    .area-rosca{
-        width: 190px;
-        height: 190px;
-    }
-
-    .lista-categoria{
-        flex: none;
-        width: 100%;
-        gap: 10px;
-    }
-
-    .lista-categoria li {
-        grid-template-columns: 10px 1fr auto auto;
-        font-size: 14px;
-        gap: 10px;
-    }
-
-    .ranking li {
-        grid-template-columns: 36px 1fr auto;
-    }
-    .ranking .barra { grid-column: 1 / -1; order: 5; }
-    .ranking em { display: none; }
-
-    .titulo-card h2 {
-        font-size: 16px;
-    }
-
-    .legenda {
-        gap: 12px;
-        font-size: 12px;
-    }
-
-    .card-relatorios{
-        padding: 16px;
-    }
 }
