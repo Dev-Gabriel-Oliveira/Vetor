@@ -39,8 +39,8 @@
                         </a>
                     </li>
 
-                    <li class="menu-item ativo" aria-current="page">
-                        <a href="relatorios.html">
+                    <li class="menu-item ativo">
+                        <a href="relatorios.html" aria-current="page">
                             <i data-lucide="chart-no-axes-combined"></i>
                             <span>Relatórios</span>
                         </a>
@@ -56,8 +56,14 @@
             </nav>
 
             <div class="sidebar-footer">
-                <p>Vetor</p>
-                <small>Versão 1.0</small>
+                <button type="button" class="botao-sair-sidebar">
+                    <i data-lucide="log-out"></i>
+                    <span>Sair</span>
+                </button>
+                <div class="sidebar-versao">
+                    <p>Vetor</p>
+                    <small>Versão 1.0</small>
+                </div>
             </div>
 
         </aside>
@@ -66,13 +72,13 @@
 
             <div class="cabecalho-dashboard">
                
-                <button type="button" class="botao-menu-mobile">
+                <button type="button" class="botao-menu-mobile" aria-label="Abrir Menu">
                     <i data-lucide="menu"></i>
                 </button>
                 
                 <div class="cabecalho-texto">
 
-                    <div class="titulo-dashboard">
+                    <div class="titulo-pagina">
                         <i data-lucide="chart-no-axes-combined"></i>
                     <h1>Relatórios</h1>
                 
@@ -85,7 +91,7 @@
                     
                     <i data-lucide="calendar-days"></i>
                         
-                        <select name="data" id="data">
+                        <select name="data" id="data" aria-label="Selecionar período">
                             <option value="">Período</option>
                             <option value="hoje">Hoje</option>
                             <option value="semana">Esta semana</option>
@@ -224,21 +230,21 @@
 
                     <ul class="ranking">
                         <li>
-                            <span class="raking-icone"><i data-lucide="utensils"></i></span>
+                            <span class="ranking-icone"><i data-lucide="utensils"></i></span>
                             <span class="ranking-nome">Alimentação</span>
                             <div class="barra"><div class="barra-preenchida" style="width: 30%;"></div> </div>
                             <b>R$ 950,00</b>
                             <em>30%</em>
                         </li>
                         <li>
-                            <span class="raking-icone"><i data-lucide="car"></i></span>
+                            <span class="ranking-icone"><i data-lucide="car"></i></span>
                             <span class="ranking-nome">Transporte</span>
                             <div class="barra"><div class="barra-preenchida" style="width: 20%;"></div> </div>
                             <b>R$ 640,00</b>
                             <em>20%</em>
                         </li>
                         <li>
-                            <span class="raking-icone"><i data-lucide="gamepad-2"></i></span>
+                            <span class="ranking-icone"><i data-lucide="gamepad-2"></i></span>
                             <span class="ranking-nome">Lazer</span>
                             <div class="barra"><div class="barra-preenchida" style="width: 19%;"></div> </div>
                             <b>R$ 610,00</b>

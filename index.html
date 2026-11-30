@@ -55,8 +55,14 @@
             </nav>
 
             <div class="sidebar-footer">
-                <p>Vetor</p>
-                <small>Versão 1.0</small>
+                <button type="button" class="botao-sair-sidebar">
+                    <i data-lucide="log-out"></i>
+                    <span>Sair</span>
+                </button>
+                <div class="sidebar-versao">
+                    <p>Vetor</p>
+                    <small>Versão 1.0</small>
+                </div>
             </div>
 
         </aside>
@@ -65,7 +71,7 @@
 
             <div class="cabecalho-dashboard">
                
-                <button type="button" class="botao-menu-mobile">
+                <button type="button" class="botao-menu-mobile" aria-label="Abrir Menu">
                 <i data-lucide="menu"></i>
              </button>
                 
@@ -84,10 +90,10 @@
                     
                     <div class="data-atual">
                         <i data-lucide="calendar-days"></i>
-                        <span>29 novembro de 2026</span>
+                        <span>29 de novembro de 2026</span>
                     </div>
 
-                    <button class="botao-notificacao">
+                    <button type="button" class="botao-notificacao" aria-label="Notificações">
                         <i data-lucide="bell"></i>
                     </button>
                
@@ -112,7 +118,7 @@
 
                 <div class="card-indicador positivo">
                     
-                    <div class="indicador-topo positivo ">
+                    <div class="indicador-topo">
                      <h2>Receitas</h2>
                     <i data-lucide="trending-up"></i>
                    </div>
@@ -205,7 +211,7 @@
 
                 <div class="card-indicador positivo resumo">
                     
-                    <div class="indicador-topo resumo">
+                    <div class="indicador-topo">
                         <h2>Maior Receita</h2>
                         <i data-lucide="trending-up"></i>
                     </div>

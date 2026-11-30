@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../src/assets/css/style.css">
+    <link rel="stylesheet" href="../src/assets/css/configuracoes.css">
+    <link rel="icon" href="../src/assets/img/logo.ico">
+    <title>Configurações</title>
+</head>
+<body> 
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            
+        <div class="logo">
+                <img class="img-logo" src="../src/assets/img/logo.ico" alt="Vetor">
+                <div class="logo-texto">
+                    <h2>Vetor</h2>
+                    <p>Gestão financeira</p>
+                </div>
+            </div>
+           
+            <nav class="menu" aria-label="Navegação principal">
+                <ul>
+                    <li class="menu-item">
+                        <a href="../index.html">
+                            <i data-lucide="layout-dashboard"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="movimentacoes.html">
+                            <i data-lucide="arrow-left-right"></i>
+                            <span>Movimentações</span>
+                        </a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="relatorios.html">
+                            <i data-lucide="chart-no-axes-combined"></i>
+                            <span>Relatórios</span>
+                        </a>
+                    </li>
+
+                     <li class="menu-item ativo">
+                        <a href="configuracoes.html" aria-current="page">
+                            <i data-lucide="settings"></i>
+                            <span>Configurações</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" class="botao-sair-sidebar">
+                    <i data-lucide="log-out"></i>
+                    <span>Sair</span>
+                </button>
+                <div class="sidebar-versao">
+                    <p>Vetor</p>
+                    <small>Versão 1.0</small>
+                </div>
+            </div>
+
+        </aside>
+
+       <main class="conteudo">
+
+        <div class="cabecalho-configuracoes">
+               
+                <button type="button" class="botao-menu-mobile" aria-label="Abrir menu">
+                <i data-lucide="menu"></i>
+                </button>
+                
+                <div class="cabecalho-texto">
+
+                   <div class="titulo-pagina">
+                    <i data-lucide="settings"></i>
+                    <h1>Configurações</h1>
+                   </div>
+                
+                   <p>Gerencie as informações da sua conta, empresa e preferências do sistema.</p>
+                
+                </div>
+                
+        </div>
+
+        <div class="conteudo-configuracoes">
+
+            <section class="card-config">
+                <div class="topo-config">
+                    <i data-lucide="building"></i>
+                    <h2>Dados da Empresa</h2>
+                </div>
+
+                <form class="dados-config">
+                    
+                    <div class="dado">
+                        <label for="nome-empresa">Nome do Négocio</label>
+                        <input type="text" placeholder="Vetor Ltda">
+                    </div>
+
+                    <div class="dado">
+                        <label for="cnpj">CNPJ</label>
+                        <input type="text" inputmode="numeric" maxlength="18" placeholder="00.000.000/0001-00">
+                    </div>
+
+                    <div class="dado">
+                        <label for="email-empresa">E-mail de Contato</label>
+                        <input type="email" placeholder="contato@vetor.com">
+                    </div>
+
+                    <div class="dado">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" placeholder="(11) 99999-9999">
+                    </div>
+
+                    <button type="submit" class="botao-config botao-salvar-dados">Salvar Alterações</button>
+                    
+                </form>
+
+            </section>
+
+            <section class="card-config">
+                <div class="topo-config">
+                    <i data-lucide="circle-user-round"></i>
+                    <h2>Minha Conta</h2>
+                </div>
+
+                <div class="dados-usuario">
+                    <div class="avatar-usuario" aria-hidden="true">US</div>
+
+                    <div class="info-usuario">
+                        <div class="nome-usuario">
+                            <h3>Seu Nome / Usuário</h3>
+                            <button type="button" class="botao-editar-nome" aria-label="Editar nome">
+                                <i data-lucide="pencil"></i>
+                            </button>
+                        </div>
+                        <p class="cargo-usuario">Administrador</p>
+                    </div>
+                </div>
+
+                <form class="dados-conta">
+                    <div class="dado">
+                        <label for="email-acesso">E-mail de Acesso</label>
+                        <input type="email" placeholder="usuario@vetor.com">
+                        <small class="texto-ajuda">Enviaremos um link de redefinição de senha para este endereço.</small>
+                    </div>
+
+                    <div class="acoes-conta">
+                        <button type="submit" class="botao-config botao-secundario">Alterar Senha</button>
+                        <button type="button" class="botao-sair">
+                            <i data-lucide="log-out"></i>
+                            <span>Sair da conta</span>
+                        </button>
+                    </div>
+                </form>
+
+            </section>
+
+            <section class="card-config">
+                <div class="topo-config bar">
+                    <i data-lucide="cog"></i>
+                    <h2>Preferências do Sistema</h2>
+                </div>
+
+                <form class="preferencias-config">
+                    <div class="permissoes">
+                        <label class="switch">
+                            <span>Receber notificações por e-mail</span>
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="permissoes">
+                        <label class="switch">
+                            <span>Relatório mensal automático</span>
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="formatacao">
+                        <label for="moeda">Moeda padrão</label>
+                        <div class="select-moeda">
+                            <select name="moeda" id="moeda" aria-label="Tipo de moeda">
+                                <option value="brl">BRL (R$)</option>
+                                <option value="usd">USD ($)</option>
+                                <option value="eur">EUR (€)</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="seta-select"></i>
+                        </div>
+                    </div>
+                </form>
+
+               
+            </section>
+            
+            <section class="card-config">
+                    
+                    <div class="topo-config">
+                        <i data-lucide="tag"></i>
+                        <h2>Categorias</h2>
+                    </div>
+
+                    <div class="lista-categorias">
+                        <div class="linha-categoria">
+                            <div class="categoria-descricao">
+                                <i data-lucide="utensils"></i>
+                                <p>Alimentação</p>
+                                <span class="config-cor cat-1"></span>
+                            </div>
+
+                            <div class="acoes-categoria">
+                                <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                                <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="linha-categoria">
+                            <div class="categoria-descricao">
+                                <i data-lucide="car"></i>
+                                <p>Transporte</p>
+                                <span class="config-cor cat-2"></span>
+                            </div>
+
+                            <div class="acoes-categoria">
+                                <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                                <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="linha-categoria">
+                            <div class="categoria-descricao">
+                                <i data-lucide="gamepad-2"></i>
+                                <p>Lazer</p>
+                                <span class="config-cor cat-3"></span>
+                            </div>
+
+                            <div class="acoes-categoria">
+                                <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                                <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="botao-config botao-primario botao-nova-categoria">Nova categoria</button>
+                
+            </section>
+    
+        </div>
+
+
+       </main>
+    </div>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+    lucide.createIcons();
+    </script>
+    
+    <script src="../src/assets/js/script.js"></script>
+</body>
+</html>

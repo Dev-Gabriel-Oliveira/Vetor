@@ -11,12 +11,6 @@
     margin-top:15px
 }
 
-.titulo-pagina{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
 .botao-nova-movimentacao{
     display: flex;
     align-items: center;
@@ -46,11 +40,6 @@
     align-items: center;
     gap: 10px;
     margin-top: 13px;
-}
-
-.barra-filtros select {
-    background-color: transparent;
-    border: none;
 }
 
 .movimentacoes-filtros input{
@@ -165,10 +154,6 @@
     text-align: right;
 }
 
-.linha-movimentacao .valor {
-    text-align: right;
-}
-
 .linha-movimentacao{
     border: 1px solid #edf0ee;
     font-size: 15px;
@@ -189,7 +174,7 @@
 }
 
 
-.descricao-movimentacao i {
+.descricao-movimentacao svg {
     color: var(--cor-sidebar);
     width: 19px;
 }
@@ -262,7 +247,7 @@
     color: #e63946;
 }
 
-.acoes-movimentacao i {
+.acoes-movimentacao svg {
     width: 15px;
 }
 
@@ -281,7 +266,7 @@
     
 }
 
-.contatador-movimentacao strong{
+.contador-movimentacao strong{
     font-weight: 600;
 }
 

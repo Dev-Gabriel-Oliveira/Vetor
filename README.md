@@ -36,7 +36,7 @@ Ao Final do Projeto será adicionado.
 
 ## 🗺️ Roadmap do projeto
 
-O Finance Control está em desenvolvimento e será evoluído gradualmente de uma aplicação frontend para um sistema Full Stack.
+O Vetor está em desenvolvimento e será evoluído gradualmente de uma aplicação frontend para um sistema Full Stack.
 
 - [x] Construção da interface inicial.
 - [x] Dashboard com indicadores financeiros.
@@ -71,17 +71,18 @@ Controle-De-Gastos/
 ├── src/
 │   └── assets/
 │       ├── css/
-│       │   ├──style.css
-│       │   ├──movimentacoes.css
-│       │   └──relatorios.css
+│       │   ├── style.css
+│       │   ├── movimentacoes.css
+│       │   ├── relatorios.css
+│       │   └── configuracoes.css
 │       │
 │       ├── js/
 │       │   ├── script.js
-│       │   ├──graficos.js
-│       │   └──relatorios.js
+│       │   ├── graficos.js
+│       │   └── relatorios.js
 │       │
 │       └── img/
-│            └── logo.ico
+│           └── logo.ico
 │
 └── README.md
 ```
@@ -105,12 +106,6 @@ cd Controle-De-Gastos
 3. Abra o arquivo `index.html` no navegador.
 
 Você também pode utilizar a extensão **Live Server** do Visual Studio Code para executar o projeto durante o desenvolvimento.
-
-## 🎯 Objetivo
-
-Este projeto faz parte da minha jornada de desenvolvimento Full Stack e tem como objetivo aplicar conhecimentos de desenvolvimento web na construção de uma aplicação prática.
-
-Além de desenvolver a interface, a proposta é evoluir gradualmente o sistema, adicionando funcionalidades e novas tecnologias.
 
 ## 🔮 Próximos passos
 

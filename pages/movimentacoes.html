@@ -54,8 +54,14 @@
             </nav>
 
             <div class="sidebar-footer">
-                <p>Vetor</p>
-                <small>Versão 1.0</small>
+                <button type="button" class="botao-sair-sidebar">
+                    <i data-lucide="log-out"></i>
+                    <span>Sair</span>
+                </button>
+                <div class="sidebar-versao">
+                    <p>Vetor</p>
+                    <small>Versão 1.0</small>
+                </div>
             </div>
 
         </aside>
@@ -64,7 +70,7 @@
             
             <div class="movimentacoes-cabecalho">
                
-                <button type="button" class="botao-menu-mobile">
+                <button type="button" class="botao-menu-mobile" aria-label="Abrir Menu">
                 <i data-lucide="menu"></i>
                 </button>
                 
@@ -82,7 +88,7 @@
                 <div class="cabecalho-acoes">
                     
                     <div class="nova-movimentacao">
-                        <button class="botao-nova-movimentacao">+ Nova</button>
+                        <button type="button" class="botao-nova-movimentacao">+ Nova</button>
                     </div>
                 
                 </div>
@@ -91,9 +97,9 @@
 
             <div class="indicadores-movimentacoes"> 
                 
-                 <div class="card-indicador">
+                 <div class="card-indicador positivo">
                     
-                   <div class="indicador-topo positivo">
+                   <div class="indicador-topo">
                     <h2>Receitas</h2>
                     <i data-lucide="trending-up"></i>
                    </div>
@@ -102,9 +108,9 @@
 
                 </div>
 
-                <div class="card-indicador">
+                <div class="card-indicador negativo">
                     
-                   <div class="indicador-topo negativo">
+                   <div class="indicador-topo">
                     <h2>Despesas</h2>
                     <i data-lucide="trending-down"></i>
                    </div>
@@ -130,9 +136,9 @@
                     
                      <div class="filtro pesquisa">
                         <i data-lucide="search"></i>
-                        <input type="search" placeholder="Buscar movimentações">
+                        <input type="search" placeholder="Buscar movimentações" aria-label="Buscar movimentações">
 
-                        <button type="button" class="limpar-pesquisa">
+                        <button type="button" class="limpar-pesquisa" aria-label="Limpar caixa de pesquisa">
                             <i data-lucide="x"></i>
                         </button>
                      </div>
@@ -142,7 +148,7 @@
                     <div class="filtro">
                         <i data-lucide="calendar-days"></i>
                         
-                        <select name="data" id="data">
+                        <select name="data" id="data" aria-label="Filtrar por período">
                             <option value="">Período</option>
                             <option value="hoje">Hoje</option>
                             <option value="semana">Esta semana</option>
@@ -157,15 +163,23 @@
 
                     <div class="filtro">
                         <i data-lucide="tag"></i>
-                        <select name="categoria" id="categoria">
+                        <select name="categoria" id="categoria" aria-label="Filtrar por categoria">
                             <option value="">Todas as categorias</option>
+                            <option value="alimentacao">Alimentação</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="moradia">Moradia</option>
+                            <option value="contas">Contas</option>
+                            <option value="saude">Saúde</option>
+                            <option value="lazer">Lazer</option>
+                            <option value="renda">Renda</option>
+                            <option value="outros">Outros</option>
                         </select>
                         <i data-lucide="chevron-down" class="seta-select"></i>
                     </div>
 
                     <div class="filtro">
                          <i data-lucide="arrow-left-right"></i>
-                        <select name="tipo" id="tipo">
+                        <select name="tipo" id="tipo" aria-label="Filtrar por tipo">
                             <option value="">Todos os tipos</option>
                             <option value="receita">Receita</option>
                             <option value="despesa">Despesa</option>
@@ -175,7 +189,7 @@
 
                     <div class="filtro">
                         <i data-lucide="clock"></i>
-                        <select name="ordem" id="ordem">
+                        <select name="ordem" id="ordem" aria-label="Ordenar movimentações">
                             <option value="">Ordenação</option>
                             <option value="recente-primeiro">Mais recentes</option>
                             <option value="antiga-primeiro">Mais antigas</option>
@@ -221,8 +235,8 @@
                     <p class="valor despesa">- R$ 278,90</p>
 
                     <div class="acoes-movimentacao">
-                        <button><i data-lucide="pencil"></i></button>
-                        <button><i data-lucide="trash-2"></i></button>
+                        <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                        <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
                     </div>
 
                     </div>
@@ -246,8 +260,8 @@
                     <p class="valor receita">+ R$ 2.000,00</p>
 
                     <div class="acoes-movimentacao">
-                        <button><i data-lucide="pencil"></i></button>
-                        <button><i data-lucide="trash-2"></i></button>
+                        <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                        <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
                     </div>
 
                     </div>
@@ -271,8 +285,8 @@
                     <p class="valor despesa">- R$ 150,00</p>
 
                     <div class="acoes-movimentacao">
-                        <button><i data-lucide="pencil"></i></button>
-                        <button><i data-lucide="trash-2"></i></button>
+                        <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                        <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
                     </div>
 
                     </div>
@@ -296,8 +310,8 @@
                     <p class="valor despesa">- R$ 72,50</p>
 
                     <div class="acoes-movimentacao">
-                        <button><i data-lucide="pencil"></i></button>
-                        <button><i data-lucide="trash-2"></i></button>
+                        <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                        <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
                     </div>
 
                     </div>
@@ -321,8 +335,8 @@
                     <p class="valor despesa">- R$ 220,00</p>
 
                     <div class="acoes-movimentacao">
-                        <button><i data-lucide="pencil"></i></button>
-                        <button><i data-lucide="trash-2"></i></button>
+                        <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                        <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
                     </div>
 
                     </div>
@@ -346,8 +360,8 @@
                     <p class="valor receita">+ R$ 450,00</p>
 
                     <div class="acoes-movimentacao">
-                        <button><i data-lucide="pencil"></i></button>
-                        <button><i data-lucide="trash-2"></i></button>
+                        <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                        <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
                     </div>
 
                     </div>
@@ -371,8 +385,8 @@
                     <p class="valor despesa">- R$ 120,00</p>
 
                     <div class="acoes-movimentacao">
-                        <button><i data-lucide="pencil"></i></button>
-                        <button><i data-lucide="trash-2"></i></button>
+                        <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
+                        <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
                     </div>
 
                     </div>
@@ -386,15 +400,15 @@
 
                     <div class="paginacao">
 
-                        <button class="pagina-anterior"><i data-lucide="chevron-left"></i></button>
+                        <button type="button" class="pagina-anterior" aria-label="Página anterior"><i data-lucide="chevron-left"></i></button>
 
-                        <button class="pagina ativo">1</button>
-                        <button class="pagina">2</button>
-                        <button class="pagina">3</button>
+                        <button type="button" class="pagina ativo">1</button>
+                        <button type="button" class="pagina">2</button>
+                        <button type="button" class="pagina">3</button>
 
                         <span>...</span>
 
-                        <button class="proxima-pagina"><i data-lucide="chevron-right"></i></button>
+                        <button type="button" class="proxima-pagina" aria-label="Próxima página"><i data-lucide="chevron-right"></i></button>
 
                     </div>
                 </div>

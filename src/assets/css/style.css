@@ -120,7 +120,7 @@ body{
     cursor: pointer;
 }
 
-.menu-item i {
+.menu-item svg {
     width: 20px;
     height: 20px;
     stroke-width: 1.8;
@@ -138,6 +138,43 @@ body{
 
 .sidebar-footer {
     margin-top: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.botao-sair-sidebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.82);
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.botao-sair-sidebar svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+}
+
+.botao-sair-sidebar:hover {
+    background-color: rgba(230, 57, 70, 0.16);
+    color: #ff8b94;
+}
+
+.sidebar-versao {
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Dashboard */
@@ -178,7 +215,8 @@ body{
     margin-top: 6px;
 }
 
-.titulo-dashboard {
+.titulo-dashboard,
+.titulo-pagina {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -243,7 +281,7 @@ body{
     font-weight: 600;
 }
 
-.indicador-topo i {
+.indicador-topo svg {
     width: 22px;
     height: 22px;
     color: var(--cor-primaria);
@@ -260,13 +298,13 @@ body{
 }
 
 .card-indicador.positivo .indicador-topo h2,
-.card-indicador.positivo .indicador-topo i {
-    color: green;
+.card-indicador.positivo .indicador-topo svg {
+    color: var(--cor-receita);
 }
 
 .card-indicador.negativo .indicador-topo h2,
-.card-indicador.negativo .indicador-topo i{
-    color: red;
+.card-indicador.negativo .indicador-topo svg {
+    color: var(--cor-despesa);
 }
 .card-indicador p {
     font-size: 12px;
@@ -320,7 +358,7 @@ body{
     background-color: var(--cor-branca);
     border-radius: 12px;
     padding: 25px;
-    margin-top: 20px;
+    margin-top: 25px;
     min-width: 0;
 }
 
@@ -334,11 +372,6 @@ body{
      font-size: 14px;
     color: #718078;
     margin-top: 6px;
-}
-
-.resumo-financeiro{
-    margin-top: 25px;
-    min-width: 0;
 }
 
 .resumo-cards{
@@ -372,6 +405,8 @@ body{
     text-decoration: none;
     color: var(--cor-primaria);
     cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .cabecalho-movimentacoes h2{
@@ -383,11 +418,6 @@ body{
      font-size: 14px;
     color: #718078;
     margin-top: 6px;
-}
-
-.cabecalho-movimentacoes a {
-    white-space: nowrap;
-    flex-shrink: 0;
 }
 
 .ultimas-movimentacao{
@@ -439,7 +469,7 @@ body{
     height: 100vh;
     z-index: 1000;
     transform: translateX(-100%);
-    transition: transform 0.3 ease;
+    transition: transform 0.3s ease;
    }
 
    .sidebar.aberta{
@@ -457,7 +487,8 @@ body{
     }
 
     .cabecalho-dashboard,
-    .movimentacoes-cabecalho {
+    .movimentacoes-cabecalho,
+    .cabecalho-configuracoes {
         gap: 14px;
     }
 
@@ -474,37 +505,14 @@ body{
     .conteudo .relatorios-graficos {
         grid-template-columns: 1fr;
     }
-
-    .cards-resumo,
-    .cards-movimentacoes {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .painel-graficos,
-    .paineis-inferiores,
-    .grade-graficos {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (max-width: 900px) {
-    .filtros-movimentacoes{
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .campo-busca{
-        grid-column: span 2;
-    }
-
     .tabela-movimentacoes{
         overflow-x: auto;
     }
 
-    .tabela-cabecalho, .linha-movimentacao{
-        min-width: 680px;
-    }
-
-     .graficos {
+    .graficos {
         grid-template-columns: 1fr;
     }
 
@@ -521,7 +529,8 @@ body{
     }
 
     .cabecalho-dashboard,
-    .movimentacoes-cabecalho {
+    .movimentacoes-cabecalho,
+    .cabecalho-configuracoes {
         flex-wrap: wrap;
         align-items: center;
     }
@@ -542,17 +551,8 @@ body{
         margin-left: 0;
     }
 
-     .cabecalho-acoes {
+    .cabecalho-acoes {
         justify-content: space-between;
-    }
-
-    
-    .periodo-select,
-    .cabecalho-acoes,
-    .nova-movimentacao,
-    .botao-nova-movimentacao {
-        margin-left: 0;
-        width: 100%;
     }
 
     .indicadores-financeiros,

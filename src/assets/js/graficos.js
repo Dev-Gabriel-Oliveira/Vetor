@@ -1,29 +1,25 @@
-const canvasFluxo = document.getElementById("graficoFluxo")
+const canvasFluxo = document.getElementById("graficoFluxo");
+const canvasAnalise = document.getElementById("graficoAnalise");
 
-const dadosFluxo = {
-    labels: ["Jan", "Fev", "Mar", "Abr"],
-    datasets: [
-        {
-            label: "Saldo acumulado",
-            data: [2000, 4000, 7000, 10500],
-            borderColor: "#185543",
-            backgroundColor: "rgba(24, 85, 67, 0.15)",
-            tension: 0.4,
-            pointRadius: 3,
-            fill: "origin"
-        },
-
-    ]
+function formatarReais(valor) {
+    return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
 }
 
-const graficoFluxo = new Chart(canvasFluxo, {
-    type: "line",
-    data: dadosFluxo,
-    options: {
+function formatarEixoY(valor) {
+    if (valor === 0) return "R$ 0";
+    if (Math.abs(valor) < 1000) return "R$ " + valor.toLocaleString("pt-BR");
+    return "R$ " + (valor / 1000).toLocaleString("pt-BR") + " mil";
+}
+
+function criarOpcoes(extras = {}) {
+    return {
         responsive: true,
         maintainAspectRatio: false,
         layout: {
-            padding:{
+            padding: {
                 top: 5,
                 bottom: 0
             }
@@ -31,152 +27,102 @@ const graficoFluxo = new Chart(canvasFluxo, {
         scales: {
             x: {
                 grid: {
-                    display:false
+                    display: false
                 }
             },
             y: {
-                grid:{
+                beginAtZero: true,
+                grid: {
                     color: "#edf0ee"
                 },
-
                 ticks: {
                     stepSize: 1000,
-                    callback: function(valor) {
-                        return "R$ " + (valor / 1000) + " mil"
-                    }
+                    callback: formatarEixoY
                 }
             }
         },
-
         plugins: {
             legend: {
                 position: "top",
                 align: "end",
                 labels: {
-                  usePointStyle: true,
-                  pointStyle: "circle",
-                  boxWidth: 8,
-                  boxHeight: 8,
-                  padding: 15,
+                    usePointStyle: true,
+                    pointStyle: "circle",
+                    boxWidth: 8,
+                    boxHeight: 8,
+                    padding: 15
                 }
             },
-
             tooltip: {
                 callbacks: {
-                    label: function(context){
-                        const valor = context.parsed.y;
-
-                        return context.dataset.label + ": " + 
-                        valor.toLocaleString("pt-BR", {
-                            style: "currency",
-                            currency: "BRL"
-                        })
+                    label: function (context) {
+                        return context.dataset.label + ": " + formatarReais(context.parsed.y);
                     }
-                 }
+                }
             }
-        }
-        
-    }
-})
-
-
-//Grafico Lateral Receita X Despesas
-
-const canvasAnalise = document.getElementById("graficoAnalise")
-
-const dadosAnalise = {
-    labels: ["Jan", "Fev", "Mar", "Abr"],
-    datasets: [
-        {
-            label: "Receitas",
-            data: [5000, 6000, 8000, 7000],
-            borderColor: "#185543",
-            backgroundColor: "#185543",
-            borderRadius: 5,
-            barPercentage: 0.8,
-            categoryPercentage: 0.8
         },
-
-        {
-            label: "Despesas",
-            data: [3000, 4000, 5000, 3500],
-            borderColor: "#dc5555",
-            backgroundColor: "#dc5555",
-            borderRadius: 5,
-             
-        },
-    ]
+        ...extras
+    };
 }
 
-const graficoAnalise = new Chart(canvasAnalise, {
-    type: "bar",
-    data: dadosAnalise,
-
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-
-        datasets:{
-            bar: {
-                barPercentage: 0.8,
-                categoryPercentage: 0.8
-            }
-        },
-
-        layout: {
-            padding:{
-                top: 5,
-                bottom: 0
-            }
-        },
-        
-        scales: {
-            x: {
-                grid: {
-                    display:false
+if (typeof Chart !== "undefined") {
+    // Gráfico Fluxo de Caixa
+    if (canvasFluxo) {
+        const dadosFluxo = {
+            labels: ["Jan", "Fev", "Mar", "Abr"],
+            datasets: [
+                {
+                    label: "Saldo acumulado",
+                    data: [2000, 4000, 7000, 10500],
+                    borderColor: "#185543",
+                    backgroundColor: "rgba(24, 85, 67, 0.15)",
+                    tension: 0.4,
+                    pointRadius: 3,
+                    fill: "origin"
                 }
-            },
-            y: {
-                grid:{
-                    color: "#edf0ee"
-                },
+            ]
+        };
 
-                ticks: {
-                    stepSize: 1000,
-                    callback: function(valor) {
-                        return "R$ " + (valor / 1000) + " mil"
-                    }
-                }
-            }
-        },
-
-        plugins: {
-            legend: {
-                position: "top",
-                align: "end",
-                labels: {
-                  usePointStyle: true,
-                  pointStyle: "circle",
-                  boxWidth: 8,
-                  boxHeight: 8,
-                  padding: 15,
-                }
-            },
-
-            tooltip: {
-                callbacks: {
-                    label: function(context){
-                        const valor = context.parsed.y;
-
-                        return context.dataset.label + ": " + 
-                        valor.toLocaleString("pt-BR", {
-                            style: "currency",
-                            currency: "BRL"
-                        })
-                    }
-                 }
-            }
-        }
-        
+        new Chart(canvasFluxo, {
+            type: "line",
+            data: dadosFluxo,
+            options: criarOpcoes()
+        });
     }
-})
+
+    // Gráfico Lateral Receitas x Despesas
+    if (canvasAnalise) {
+        const dadosAnalise = {
+            labels: ["Jan", "Fev", "Mar", "Abr"],
+            datasets: [
+                {
+                    label: "Receitas",
+                    data: [5000, 6000, 8000, 7000],
+                    borderColor: "#185543",
+                    backgroundColor: "#185543",
+                    borderRadius: 5
+                },
+                {
+                    label: "Despesas",
+                    data: [3000, 4000, 5000, 3500],
+                    borderColor: "#dc5555",
+                    backgroundColor: "#dc5555",
+                    borderRadius: 5
+                }
+            ]
+        };
+
+        new Chart(canvasAnalise, {
+            type: "bar",
+            data: dadosAnalise,
+            options: criarOpcoes({
+                datasets: {
+                    bar: {
+                        barPercentage: 0.8,
+                        categoryPercentage: 0.8
+                    }
+                }
+            })
+        });
+    }
+}
