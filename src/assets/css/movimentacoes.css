@@ -19,12 +19,16 @@
     height: 42px;
     border: none;
     border-radius: 14px;
-    background-color: var(--cor-primaria);
-    color: var(--cor-branca);
+    background-color: #e3f6ec;
+    color: var(--cor-primaria);
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.2s ease;
+}
+
+.botao-nova-movimentacao:hover{
+    background-color: #cdecd9;
 }
 
 .movimentacoes-filtros{
