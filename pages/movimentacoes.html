@@ -136,7 +136,7 @@
                     
                      <div class="filtro pesquisa">
                         <i data-lucide="search"></i>
-                        <input type="search" placeholder="Buscar movimentações" aria-label="Buscar movimentações">
+                        <input type="search" id="pesquisa" placeholder="Buscar movimentações: Sálario, Supermercado, Academia" aria-label="Buscar movimentações">
 
                         <button type="button" class="limpar-pesquisa" aria-label="Limpar caixa de pesquisa">
                             <i data-lucide="x"></i>
@@ -165,11 +165,11 @@
                         <i data-lucide="tag"></i>
                         <select name="categoria" id="categoria" aria-label="Filtrar por categoria">
                             <option value="">Todas as categorias</option>
-                            <option value="alimentacao">Alimentação</option>
+                            <option value="alimentação">Alimentação</option>
                             <option value="transporte">Transporte</option>
                             <option value="moradia">Moradia</option>
                             <option value="contas">Contas</option>
-                            <option value="saude">Saúde</option>
+                            <option value="saúde">Saúde</option>
                             <option value="lazer">Lazer</option>
                             <option value="renda">Renda</option>
                             <option value="outros">Outros</option>
@@ -216,184 +216,186 @@
                     <p>Ações</p>
                     </div>
 
-                    <div class="linha-movimentacao">
+                    <div id="corpo-movimentacoes">
+                    
+                     <!-- <div class="linha-movimentacao">
 
-                    <p class="data">25/11/2026</p>
+                      <p class="data">25/11/2026</p>
 
-                    <div class="descricao-movimentacao">
+                      <div class="descricao-movimentacao">
                         <i data-lucide="shopping-cart"></i>
                         <p>Supermercado Atacadão</p>
-                    </div>
+                      </div>
 
-                    <div class="categoria-movimentacao">
+                       <div  class="categoria-movimentacao">
                         <span class="categoria-cor"></span>
                         <p>Alimentação</p>
-                    </div>
+                       </div>
 
-                    <span class="tipo despesa">Despesa</span>
+                      <span class="tipo despesa">Despesa</span>
 
-                    <p class="valor despesa">- R$ 278,90</p>
+                      <p class="valor despesa">- R$ 278,90</p>
 
-                    <div class="acoes-movimentacao">
+                      <div class="acoes-movimentacao">
                         <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
                         <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
                     </div>
 
-                    </div>
+                     </div> -->
 
-                    <div class="linha-movimentacao">
+                     <!-- <div class="linha-movimentacao">
 
-                    <p class="data">24/11/2026</p>
+                     <p class="data">24/11/2026</p>
 
-                    <div class="descricao-movimentacao">
+                     <div class="descricao-movimentacao">
                         <i data-lucide="banknote-arrow-up"></i>
                         <p>Salário</p>
-                    </div>
+                     </div>
 
-                    <div class="categoria-movimentacao">
+                     <div class="categoria-movimentacao">
                         <span class="categoria-cor"></span>
                         <p>Renda</p>
-                    </div>
+                     </div>
 
-                    <span class="tipo receita">Receita</span>
+                     <span class="tipo receita">Receita</span>
 
-                    <p class="valor receita">+ R$ 2.000,00</p>
+                     <p class="valor receita">+ R$ 2.000,00</p>
 
-                    <div class="acoes-movimentacao">
+                     <div class="acoes-movimentacao">
                         <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
                         <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
-                    </div>
+                     </div>
 
-                    </div>
+                     </div> -->
                
-                     <div class="linha-movimentacao">
+                     <!-- <div class="linha-movimentacao">
 
-                    <p class="data">23/11/2026</p>
+                     <p class="data">23/11/2026</p>
 
-                    <div class="descricao-movimentacao">
+                     <div class="descricao-movimentacao">
                         <i data-lucide="fuel"></i>
                         <p>Posto de Combustível</p>
-                    </div>
+                     </div>
 
-                    <div class="categoria-movimentacao">
+                     <div class="categoria-movimentacao">
                         <span class="categoria-cor"></span>
                         <p>Transporte</p>
-                    </div>
+                     </div>
 
-                    <span class="tipo despesa">Despesa</span>
+                     <span class="tipo despesa">Despesa</span>
 
-                    <p class="valor despesa">- R$ 150,00</p>
+                     <p class="valor despesa">- R$ 150,00</p>
 
-                    <div class="acoes-movimentacao">
+                     <div class="acoes-movimentacao">
                         <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
                         <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
-                    </div>
+                     </div>
 
-                    </div>
+                     </div> -->
 
-                     <div class="linha-movimentacao">
+                     <!-- <div class="linha-movimentacao">
 
-                    <p class="data">22/11/2026</p>
+                     <p class="data">22/11/2026</p>
 
-                    <div class="descricao-movimentacao">
+                     <div class="descricao-movimentacao">
                         <i data-lucide="utensils"></i>
                         <p>Restaurante</p>
-                    </div>
+                     </div>
 
-                    <div class="categoria-movimentacao">
+                     <div class="categoria-movimentacao">
                         <span class="categoria-cor"></span>
                         <p>Alimentação</p>
-                    </div>
+                     </div>
 
-                    <span class="tipo despesa">Despesa</span>
+                     <span class="tipo despesa">Despesa</span>
 
-                    <p class="valor despesa">- R$ 72,50</p>
+                     <p class="valor despesa">- R$ 72,50</p>
 
-                    <div class="acoes-movimentacao">
+                     <div class="acoes-movimentacao">
                         <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
                         <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
-                    </div>
+                     </div>
 
-                    </div>
+                     </div> -->
 
-                    <div class="linha-movimentacao">
+                     <!-- <div class="linha-movimentacao">
 
-                    <p class="data">20/11/2026</p>
+                     <p class="data">20/11/2026</p>
 
-                    <div class="descricao-movimentacao">
+                     <div class="descricao-movimentacao">
                         <i data-lucide="receipt-text"></i>
                         <p>Conta de Luz</p>
-                    </div>
+                     </div>
 
-                    <div class="categoria-movimentacao">
+                     <div class="categoria-movimentacao">
                         <span class="categoria-cor"></span>
                         <p>Contas</p>
-                    </div>
+                     </div>
 
-                    <span class="tipo despesa">Despesa</span>
+                     <span class="tipo despesa">Despesa</span>
 
-                    <p class="valor despesa">- R$ 220,00</p>
+                     <p class="valor despesa">- R$ 220,00</p>
 
-                    <div class="acoes-movimentacao">
+                     <div class="acoes-movimentacao">
                         <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
                         <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
-                    </div>
+                     </div>
 
-                    </div>
+                     </div> -->
 
-                    <div class="linha-movimentacao">
+                     <!-- <div class="linha-movimentacao">
 
-                    <p class="data">19/11/2026</p>
+                     <p class="data">19/11/2026</p>
 
-                    <div class="descricao-movimentacao">
+                     <div class="descricao-movimentacao">
                         <i data-lucide="hand-coins"></i>
                         <p>Freelance</p>
-                    </div>
+                     </div>
 
-                    <div class="categoria-movimentacao">
+                     <div class="categoria-movimentacao">
                         <span class="categoria-cor"></span>
                         <p>Renda</p>
-                    </div>
+                     </div>
 
-                    <span class="tipo receita">Receita</span>
+                     <span class="tipo receita">Receita</span>
 
                     <p class="valor receita">+ R$ 450,00</p>
 
-                    <div class="acoes-movimentacao">
+                     <div class="acoes-movimentacao">
                         <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
                         <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
-                    </div>
+                     </div>
 
-                    </div>
+                     </div> -->
 
-                    <div class="linha-movimentacao">
+                     <!-- <div class="linha-movimentacao">
 
-                    <p class="data">19/11/2026</p>
+                     <p class="data">19/11/2026</p>
 
-                    <div class="descricao-movimentacao">
+                     <div class="descricao-movimentacao">
                         <i data-lucide="heart-plus"></i>
                         <p>Academia</p>
-                    </div>
+                     </div>
 
-                    <div class="categoria-movimentacao">
+                     <div class="categoria-movimentacao">
                         <span class="categoria-cor"></span>
                         <p>Saúde</p>
-                    </div>
+                     </div>
 
-                    <span class="tipo despesa">Despesa</span>
+                     <span class="tipo despesa">Despesa</span>
 
-                    <p class="valor despesa">- R$ 120,00</p>
+                     <p class="valor despesa">- R$ 120,00</p>
 
-                    <div class="acoes-movimentacao">
+                     <div class="acoes-movimentacao">
                         <button type="button" aria-label="Editar"><i data-lucide="pencil"></i></button>
                         <button type="button" aria-label="Excluir"><i data-lucide="trash-2"></i></button>
-                    </div>
+                     </div>
 
+                     </div> -->
+                    
                     </div>
 
                 </div>
-
-                
 
                 <div class="rodape-movimentacao">
                     <p class="contador-movimentacao">Mostrando <strong>7</strong> de <strong>42</strong> movimentações</p>
@@ -415,7 +417,6 @@
 
             </div>
 
-        
         </main>
    
     </div>
@@ -426,5 +427,7 @@
     </script>
 
     <script src="../src/assets/js/script.js"></script>
+    <script src="../src/assets/js/dados.js"></script>
+    <script src="../src/assets/js/movimentacoes.js"></script>
 </body>
 </html>

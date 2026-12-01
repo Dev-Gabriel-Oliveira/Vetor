@@ -1,3 +1,5 @@
+// Botao do Menu Mobile
+
 const botaoMenu = document.querySelector(".botao-menu-mobile");
 const sidebar = document.querySelector(".sidebar")
 
