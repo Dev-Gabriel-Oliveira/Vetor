@@ -8,6 +8,22 @@ const ordemFiltro = document.querySelector('#ordem');
 const periodoPersonalizado = document.querySelector('.periodo-personalizado')
 const dataInicioFiltro = document.querySelector('#data-inicio')
 const dataFimFiltro = document.querySelector('#data-fim')
+const contadorMovimentacao = document.querySelector('.contador-movimentacao')
+const totalReceita = document.querySelector('#total-receita')
+const totalDespesa = document.querySelector('#total-despesa')
+const saldoPeriodo = document.querySelector('#saldo-periodo')
+const modal = document.querySelector('.modal')
+const formModal = document.querySelector('#form-movimentacao')
+const botaoFecharMovimentacao = document.querySelector('#fechar')
+const botaoNovaMovimentacao = document.querySelector('#nova-movimentacao')
+const botaoSalvarMovimentacao = document.querySelector('#salvar-movimentacao')
+const botaoCancelarMovimentacao = document.querySelector('#cancelar-movimentacao')
+const adicionarDescricao = document.querySelector('#adicionar-descricao')
+const adicionarValor = document.querySelector('#adicionar-valor')
+const adicionarTipo = document.querySelector('#adicionar-tipo')
+const adicionarData = document.querySelector('#adicionar-data')
+const adicionarCateogira = document.querySelector('#adicionar-categoria')
+
 
 // Função para renderizar as movimentações na tabela
 const sinal = {
@@ -37,6 +53,19 @@ const cores = {
 
 function rendenrizarMovimentacoes(lista = movimentacoes) {
     tabelaMovimentacoes.innerHTML = "";
+    atualizarIndicadores(lista)
+    atualizarContador(lista)
+ 
+    if(lista.length === 0) {
+        tabelaMovimentacoes.innerHTML = `
+            <div class="estudo-vazio">
+            <i data-lucide="search-x"></i>
+            <p>Nenhuma movimentação encontrada.</p>
+            </div>
+        `;
+        lucide.createIcons();
+        return
+    }
 
     lista.forEach((item) => {
      const linha = document.createElement("div")
@@ -60,6 +89,8 @@ function rendenrizarMovimentacoes(lista = movimentacoes) {
             <button type='button' aria-label='Editar'><i data-lucide='pencil'></i></button>
             <button type='button' aria-label='Excluir'><i data-lucide='trash-2'></i></button>
         </div>
+
+
        `
        tabelaMovimentacoes.appendChild(linha)
     })
@@ -197,9 +228,14 @@ function aplicarFiltros() {
             const dataInicio = dataInicioFiltro.value
             const dataFim = dataFimFiltro.value
 
-            inicio = converterDataInput(dataInicio) 
+            if(dataInicio){
+                inicio = converterDataInput(dataInicio)
+            }
+
+            if(dataFim){
             const dataFimObj = converterDataInput(dataFim)
             fim = new Date(dataFimObj.getFullYear(), dataFimObj.getMonth(), dataFimObj.getDate() + 1) // Adiciona 1 dia para incluir a data final
+            }
             break
          }
             
@@ -208,10 +244,116 @@ function aplicarFiltros() {
 
         listaFiltrada = listaFiltrada.filter((item) => {
             const dataItem = formatarData(item.data)
-            return dataItem >= inicio && dataItem < fim
+            if(inicio && dataItem < inicio) return false
+            if(fim && dataItem >= fim) return false
+            return true
         })
     }
 
     rendenrizarMovimentacoes(listaFiltrada)
 }
 
+// Função Atualizar Contador ---------------------------------
+function atualizarContador(lista) {
+    const exibidas = lista.length;
+    const total = movimentacoes.length;
+    const palavra = total === 1 ? "movimentação" : "movimentações";
+
+    contadorMovimentacao.innerHTML = `Mostrando <strong>${exibidas}</strong> de <strong>${total}</strong> ${palavra}` 
+}
+
+// Indicadores Financeiros ------------------------------------
+
+
+//Calcular Receita
+function calcularReceita(lista){
+    let totalReceita = 0 
+    lista.forEach((item) => {
+        if(item.tipo.toLowerCase() === "receita"){
+            totalReceita += item.valor
+        }
+    })
+
+    return totalReceita
+}
+
+//Calcular Despesa 
+function calcularDespesa(lista){
+    let totalDespesa = 0
+    lista.forEach((item) => {
+        if(item.tipo.toLowerCase() === "despesa"){
+            totalDespesa += item.valor
+        }
+    })
+    return totalDespesa
+}
+
+//Calcular Saldo Período 
+function calcularSaldoPeriodo(lista){
+    return calcularReceita(lista) - calcularDespesa(lista)
+}
+
+//Formartar valores
+function formatarReais(valor){
+    return  valor.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})
+}
+
+//Atualizar Indicadores
+
+function atualizarIndicadores(lista){
+  totalReceita.textContent =  formatarReais(calcularReceita(lista))
+  totalDespesa.textContent =  formatarReais(calcularDespesa(lista))
+   
+  const saldo = calcularSaldoPeriodo(lista)
+
+   saldoPeriodo.textContent = formatarReais(saldo)
+
+   const card = saldoPeriodo.closest(".card-indicador")
+   card.classList.toggle("positivo", saldo > 0)
+   card.classList.toggle("negativo", saldo < 0)
+
+}
+
+// Adicionar nova movimentação ------------------------------
+
+//Abrir Nova Movimentação
+botaoNovaMovimentacao.addEventListener("click", () => {
+    modal.showModal()
+})
+
+//Fechar Nova Movimentação
+
+botaoCancelarMovimentacao.addEventListener("click", () => {
+    modal.close()
+})
+
+botaoFecharMovimentacao.addEventListener("click", () =>{
+    modal.close()
+})
+
+//Ouvir o salvar (submit)
+
+formModal.addEventListener("submit", (evento) => {
+    evento.preventDefault()
+
+    const valor = Number(adicionarValor.value)
+    const descricao = adicionarDescricao.value
+    const categoria = adicionarCateogira.value
+    const tipo = adicionarTipo.value
+    const [ano, mes, dia] = adicionarData.value.split("-")
+    const data = `${dia}/${mes}/${ano}`
+
+ const novaMovimentacao =  {
+     id: Date.now(),
+     data,
+     descricao,
+     categoria,
+     tipo,
+     valor
+    }
+
+    movimentacoes.unshift(novaMovimentacao)
+    aplicarFiltros()
+    formModal.reset()
+    modal.close() 
+})
