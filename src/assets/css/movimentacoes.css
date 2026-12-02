@@ -301,3 +301,12 @@
     color: white;
 }
 
+.periodo-personalizado{
+    display: none;
+    margin-top: 10px;
+}
+
+.visivel{
+    display: flex;
+    
+}
