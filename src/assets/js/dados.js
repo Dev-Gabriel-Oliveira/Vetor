@@ -1,6 +1,4 @@
-const movimentacoesIniciais = [
-    
-]
+const movimentacoesIniciais = []
 
 const dadosSalvos =  localStorage.getItem("vetor_movimentacoes")
 

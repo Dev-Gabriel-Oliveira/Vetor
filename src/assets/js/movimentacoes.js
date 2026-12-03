@@ -86,8 +86,8 @@ function rendenrizarMovimentacoes(lista = movimentacoes) {
         <p class='valor ${item.tipo.toLowerCase()}'>${sinal[item.tipo.toLowerCase()]} ${item.valor.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})}</p>
 
          <div class='acoes-movimentacao'>
-            <button type='button' aria-label='Editar'><i data-lucide='pencil'></i></button>
-            <button type='button' aria-label='Excluir'><i data-lucide='trash-2'></i></button>
+            <button type='button' class="btn-editar"  data-id='${item.id}' aria-label='Editar'><i data-lucide='pencil'></i></button>
+            <button type='button' class="btn-excluir" data-id='${item.id}' aria-label='Excluir'><i data-lucide='trash-2'></i></button>
         </div>
 
 
@@ -357,4 +357,24 @@ formModal.addEventListener("submit", (evento) => {
     aplicarFiltros()
     formModal.reset()
     modal.close() 
+})
+
+//Botao Acoes -----------------------
+
+//Botao Excluir
+function excluirMovimentacao(id){
+    movimentacoes = movimentacoes.filter((item) => {
+     return item.id !== id
+    })
+    salvarMovimentacoes()
+    aplicarFiltros()
+}
+
+tabelaMovimentacoes.addEventListener("click", (evento) =>{
+    const bntExcluir = evento.target.closest(".btn-excluir")
+
+    if(bntExcluir){
+     const id =  Number(bntExcluir.dataset.id)
+        excluirMovimentacao(id)
+    }
 })
