@@ -318,6 +318,8 @@ function atualizarIndicadores(lista){
 
 //Abrir Nova Movimentação
 botaoNovaMovimentacao.addEventListener("click", () => {
+    idEditando = null
+    formModal.reset()
     modal.showModal()
 })
 
@@ -343,16 +345,26 @@ formModal.addEventListener("submit", (evento) => {
     const [ano, mes, dia] = adicionarData.value.split("-")
     const data = `${dia}/${mes}/${ano}`
 
- const novaMovimentacao =  {
+    if(idEditando !== null) {
+    const item = movimentacoes.find((m) => m.id === idEditando)
+     item.descricao = descricao
+     item.categoria = categoria
+     item.tipo = tipo
+     item.valor = valor
+     item.data = data   
+     idEditando = null
+    }else{
+    const novaMovimentacao =  {
      id: Date.now(),
      data,
      descricao,
      categoria,
      tipo,
-     valor
+     valor,
+    }
+      movimentacoes.unshift(novaMovimentacao)
     }
 
-    movimentacoes.unshift(novaMovimentacao)
     salvarMovimentacoes()
     aplicarFiltros()
     formModal.reset()
@@ -360,8 +372,8 @@ formModal.addEventListener("submit", (evento) => {
 })
 
 //Botao Acoes -----------------------
+let idEditando = null
 
-//Botao Excluir
 function excluirMovimentacao(id){
     movimentacoes = movimentacoes.filter((item) => {
      return item.id !== id
@@ -370,11 +382,33 @@ function excluirMovimentacao(id){
     aplicarFiltros()
 }
 
+function editarMovimentacao(id){
+    const item = movimentacoes.find((item) => item.id === id)
+    idEditando = id
+
+    adicionarDescricao.value = item.descricao
+    adicionarCateogira.value = item.categoria
+    adicionarTipo.value = item.tipo
+    adicionarValor.value = item.valor
+    const [dia, mes, ano] = item.data.split("/")
+    adicionarData.value = `${ano}-${mes}-${dia}`
+
+    modal.showModal()
+}
+
 tabelaMovimentacoes.addEventListener("click", (evento) =>{
     const bntExcluir = evento.target.closest(".btn-excluir")
+    const bntEditar = evento.target.closest(".btn-editar")
 
     if(bntExcluir){
      const id =  Number(bntExcluir.dataset.id)
         excluirMovimentacao(id)
     }
+
+    if(bntEditar){
+        const id = Number(bntEditar.dataset.id)
+        editarMovimentacao(id)
+
+    }
+
 })
