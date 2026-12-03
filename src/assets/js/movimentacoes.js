@@ -353,6 +353,7 @@ formModal.addEventListener("submit", (evento) => {
     }
 
     movimentacoes.unshift(novaMovimentacao)
+    salvarMovimentacoes()
     aplicarFiltros()
     formModal.reset()
     modal.close() 
