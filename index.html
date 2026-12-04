@@ -110,9 +110,9 @@
                     <i data-lucide="wallet-minimal"></i>
                    </div>
 
-                   <h3 class="indicador-valor">R$ 24.850,00</h3>
+                   <h3 id="saldo-total" class="indicador-valor">R$ 24.850,00</h3>
 
-                   <p>Saldo disponível</p>
+                   <p >Saldo disponível</p>
 
                 </div>
 
@@ -123,8 +123,8 @@
                     <i data-lucide="trending-up"></i>
                    </div>
                    
-                   <h3 class="indicador-valor ">R$ 18.500,00</h3>
-                   <p>Entradas do período</p>
+                   <h3 id="total-receita" class="indicador-valor ">R$ 18.500,00</h3>
+                   <p >Entradas do período</p>
            
                 </div>
 
@@ -135,8 +135,8 @@
                     <i data-lucide="trending-down"></i>
                    </div>
                    
-                   <h3 class="indicador-valor ">R$ 8.250,00</h3>
-                   <p>Saídas do período</p>
+                   <h3 id="total-despesa" class="indicador-valor ">R$ 8.250,00</h3>
+                   <p >Saídas do período</p>
            
                 </div>
 
@@ -147,8 +147,8 @@
                     <i data-lucide="chart-no-axes-combined"></i>
                    </div>
                    
-                   <h3 class="indicador-valor">R$ 10.250,00</h3>
-                   <p >Margem de 55,4%</p>
+                   <h3 id="lucro-liquido" class="indicador-valor">R$ 10.250,00</h3>
+                   <p id="margem-lucro" >Margem de 55,4%</p>
            
                 </div>
                     
@@ -319,8 +319,11 @@
     lucide.createIcons();
     </script>
     
-    <script src="src/assets/js/script.js"></script>
+    <script src="src/assets/js/script.js"></script> 
+    <script src="src/assets/js/dados.js"></script>
+    <script src="src/assets/js/dashboard.js"></script>
     <script src="src/assets/js/graficos.js"></script>
+   
     
 
 </body>
