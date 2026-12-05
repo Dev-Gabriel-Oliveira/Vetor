@@ -12,6 +12,7 @@ const maiorReceita = document.querySelector('#maior-receita')
 const receitaCategoria = document.querySelector('#receita-categoria')
 const desempenhoMensal = document.querySelector('#desempenho-mensal')
 const relacao = document.querySelector('#desempenho-legenda')
+const ultimasMovimentacoes = document.querySelector('#ultimas-movimentacoes')
 
 //Cards --------------------------------
 
@@ -163,6 +164,47 @@ function filtrarMesAnterior(lista){
     })
 }
 
+function renderizarUltimasMovimentacoes(lista){
+   ultimasMovimentacoes.innerHTML = ""
+   if(lista.length === 0){
+    ultimasMovimentacoes.innerHTML = `
+    <div class="estado-vazio">
+        <i data-lucide="inbox"></i>
+        <p>Nenhuma movimentação registrada.</p>
+    </div>
+    `
+    lucide.createIcons()
+    return
+   } 
+   
+   const recentes = [...lista]
+   .sort((a,b) => converterData(b.data) - converterData(a.data))
+   .slice(0,4)
+   
+   recentes.forEach((item) => {
+    const linha = document.createElement("div")
+
+    linha.classList.add("item-movimentacao")
+    const ehReceita = item.tipo.toLowerCase() === "receita"
+    const classe = ehReceita ? "positivo" : "negativo"
+    const sinal = ehReceita ? "+" : "-"
+
+    linha.innerHTML = `
+        <div class="informacoes-movimentacao">
+             <p class="descricao-movimentacoes">${item.descricao}</p>
+              <span class="detalhes-movimentacao">${item.categoria} ${item.data} </span>
+        </div>
+
+        <div class="valor-movimentacao">
+         <p class="${classe}">${sinal} ${formatarValores(item.valor)} </p>
+         </div>
+    `
+    ultimasMovimentacoes.appendChild(linha)
+   })
+   
+}
+
 dataDashboard.textContent = new Date().toLocaleDateString('pt-BR', {day:'numeric', month:'long', year:'numeric'})
 
 atualizarCards(movimentacoes)
+renderizarUltimasMovimentacoes(movimentacoes)
