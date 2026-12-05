@@ -18,6 +18,7 @@
     padding: 20px;
     border-radius: 12px;
     box-shadow: 0 2px 10px rgba(23, 43, 37, 0.06);
+    min-width: 0;
 }
 
 .topo-config{
@@ -139,6 +140,7 @@
 .nome-usuario{
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
@@ -258,6 +260,7 @@
 }
 
 .switch{
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
