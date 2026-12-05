@@ -3,6 +3,15 @@ const totalReceita = document.querySelector('#total-receita')
 const totalDespesa = document.querySelector('#total-despesa')
 const lucroLiquido = document.querySelector('#lucro-liquido')
 const margemLiquida = document.querySelector('#margem-lucro')
+const dataDashboard = document.querySelector('#data-dashboard')
+const totalMovimentacoes = document.querySelector('#quantidade-movimentacoes')
+const quantidadeRegistro = document.querySelector('#quantidade-registro')
+const maiorDespesa = document.querySelector('#maior-despesa')
+const despesaCategoria = document.querySelector('#despesa-categoria') 
+const maiorReceita = document.querySelector('#maior-receita')
+const receitaCategoria = document.querySelector('#receita-categoria')
+const desempenhoMensal = document.querySelector('#desempenho-mensal')
+const relacao = document.querySelector('#desempenho-legenda')
 
 //Cards --------------------------------
 
@@ -70,6 +79,62 @@ function atualizarCards(lista){
     } else{
         margemLiquida.textContent = "Margem de 0,0%"
     }
+
+    //Cards Resumo Financeiro -------------------------
+    const quantidade = movMesAtual.length
+    totalMovimentacoes.textContent = quantidade
+    quantidadeRegistro.textContent = quantidade === 1 ? "Registro neste mês" : "Registros neste mês";
+   
+    const itemMaiorDespesa = encontrarMaior(movMesAtual, "despesa")
+    const itemMaiorReceita = encontrarMaior(movMesAtual, "receita")
+
+    if(itemMaiorDespesa) {
+     maiorDespesa.textContent = formatarValores(itemMaiorDespesa.valor)
+      despesaCategoria.textContent = `Categoria: ${itemMaiorDespesa.categoria}`
+    } else {
+        maiorDespesa.textContent = formatarValores(0)
+        despesaCategoria.textContent = "Nehuma despesa"
+    }
+
+    if(itemMaiorReceita) {
+        maiorReceita.textContent = formatarValores(itemMaiorReceita.valor)
+        receitaCategoria.textContent = `Categoria: ${itemMaiorReceita.categoria}`
+    }else {
+        maiorReceita.textContent = formatarValores(0)
+        receitaCategoria.textContent = "Nenhuma Receita"
+    }
+
+    const movMesAnterior = filtrarMesAnterior(lista)
+    const lucroAnterior = calcularSaldoTotal(movMesAnterior)
+
+    const cardDesempenho = desempenhoMensal.closest(".card-indicador")
+    
+    if(lucroAnterior !== 0){
+        const variacao = ((lucro - lucroAnterior) / Math.abs(lucroAnterior)) * 100
+        const sinal = variacao > 0 ? "+" : ""
+        const desempenhoFormatado = variacao.toFixed(1).replace(".", ",")
+        cardDesempenho.classList.toggle("positivo", variacao > 0)
+        cardDesempenho.classList.toggle("negativo", variacao < 0)
+        desempenhoMensal.textContent = `${sinal}${desempenhoFormatado}%`
+        relacao.textContent = "Em relação ao mês anterior"
+    } else {
+        desempenhoMensal.textContent = "--"
+        relacao.textContent = "Sem dados do mês anterior"
+        cardDesempenho.classList.remove("positivo", "negativo")
+    }
+
+
+}
+
+function encontrarMaior(lista, tipo){
+    let maior = null
+    lista.forEach((item) => {
+        if(item.tipo.toLowerCase() === tipo.toLowerCase() && (maior === null || item.valor > maior.valor)){
+            maior = item
+        }
+        
+    })
+    return maior
 }
 
 
@@ -86,5 +151,18 @@ function filtrarMesAtual(lista){
     return dataItem.getMonth() === hoje.getMonth() && dataItem.getFullYear() === hoje.getFullYear()
     })
 }
+
+function filtrarMesAnterior(lista){
+    const hoje = new Date()
+    const mesAnterior = new Date (hoje.getFullYear(), hoje.getMonth() -1, 1)
+    
+
+    return lista.filter((item) => {
+        const dataItem = converterData(item.data)
+        return  dataItem.getMonth() === mesAnterior.getMonth() && dataItem.getFullYear() === mesAnterior.getFullYear()
+    })
+}
+
+dataDashboard.textContent = new Date().toLocaleDateString('pt-BR', {day:'numeric', month:'long', year:'numeric'})
 
 atualizarCards(movimentacoes)
