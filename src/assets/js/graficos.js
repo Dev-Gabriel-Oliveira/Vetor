@@ -65,15 +65,18 @@ function criarOpcoes(extras = {}) {
     };
 }
 
+//Graficos Formatados -------------------------------
+
 if (typeof Chart !== "undefined") {
     // Gráfico Fluxo de Caixa
+    const dadosGrafico = agruparUltimos12Meses(movimentacoes)
     if (canvasFluxo) {
         const dadosFluxo = {
-            labels: ["Jan", "Fev", "Mar", "Abr"],
-            datasets: [
+            labels: dadosGrafico.labels,
+            datasets:[
                 {
-                    label: "Saldo acumulado",
-                    data: [2000, 4000, 7000, 10500],
+                    label: "Saldo Acumulado",
+                    data: dadosGrafico.saldoAcumulado,
                     borderColor: "#185543",
                     backgroundColor: "rgba(24, 85, 67, 0.15)",
                     tension: 0.4,
@@ -93,18 +96,18 @@ if (typeof Chart !== "undefined") {
     // Gráfico Lateral Receitas x Despesas
     if (canvasAnalise) {
         const dadosAnalise = {
-            labels: ["Jan", "Fev", "Mar", "Abr"],
+            labels: dadosGrafico.labels,
             datasets: [
                 {
-                    label: "Receitas",
-                    data: [5000, 6000, 8000, 7000],
+                    label: "Receita",
+                    data: dadosGrafico.receitas,
                     borderColor: "#185543",
                     backgroundColor: "#185543",
                     borderRadius: 5
                 },
                 {
                     label: "Despesas",
-                    data: [3000, 4000, 5000, 3500],
+                    data: dadosGrafico.despesas,
                     borderColor: "#dc5555",
                     backgroundColor: "#dc5555",
                     borderRadius: 5
@@ -125,4 +128,68 @@ if (typeof Chart !== "undefined") {
             })
         });
     }
+}
+
+function agruparUltimos12Meses(lista){
+    const hoje = new Date()
+    const inicioDaJanela = new Date(hoje.getFullYear(), hoje.getMonth() -11, 1)
+    const fimDaJanela = new Date(hoje.getFullYear(), hoje.getMonth() +1, 0, 23, 59, 59)
+    
+    let saldoAnterior = 0
+    const meses = {}
+
+    lista.forEach((item) => {
+      const  dataItem = converterData(item.data)
+
+     if(dataItem < inicioDaJanela){
+        if(item.tipo.toLowerCase() === "receita"){
+            saldoAnterior += item.valor
+        } else {
+            saldoAnterior -= item.valor
+        }
+        return
+      } 
+
+     if(dataItem > fimDaJanela){
+        return
+     }
+
+     const ano = dataItem.getFullYear()
+     const mes = dataItem.getMonth()
+
+     const chave = `${ano}-${String(mes + 1).padStart(2, "0")}`
+
+     if(!meses[chave]) {
+        meses[chave] = {ano, mes, receitas: 0, despesas:0}
+     }
+     
+     if(item.tipo.toLowerCase() === "receita"){
+        meses[chave].receitas += item.valor
+     } else{
+        meses[chave].despesas += item.valor
+     }
+
+    })
+
+    const chavesOrdenadas = Object.keys(meses).sort()
+    const mapaMeses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez" ]
+    
+    let acumulado = saldoAnterior
+    
+    const labels = []
+    const receitas= []
+    const despesas = []
+    const saldoAcumulado = []
+
+    chavesOrdenadas.forEach((chave) => {
+      const dadosMeses = meses[chave]
+
+     labels.push(mapaMeses[dadosMeses.mes])
+     receitas.push(dadosMeses.receitas)
+     despesas.push(dadosMeses.despesas)
+     acumulado += dadosMeses.receitas - dadosMeses.despesas
+     saldoAcumulado.push(acumulado)
+
+    })
+    return {labels, receitas, despesas, saldoAcumulado}
 }
