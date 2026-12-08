@@ -206,11 +206,11 @@ function obterIntervalos(periodo) {
             return{
                 atual: {
                     inicio: new Date(ano,mes, dia),
-                    fim: new Date(ano,mes, +1)
+                    fim: new Date(ano,mes,dia +1)
                 },
                 anterior: {
                     inicio: new Date(ano,mes, dia -1),
-                    fim: new Date(ano, mes, dia +1)
+                    fim: new Date(ano, mes, dia)
                 }
             }
         }
@@ -255,7 +255,17 @@ function obterIntervalos(periodo) {
                 }
             }
         }
-    }
+
+      default:  {
+        return{
+            atual: {
+                inicio: {inicio: null , fim: null},
+                anterior: null
+            }
+        }
+      }
+    }  
+    
 }
 
 function filtrarPorIntervalos(lista, intervalo) {
@@ -276,8 +286,60 @@ function atualizarRelatorios() {
     const movAtual = filtrarPorIntervalos(movimentacoes, intervalos.atual)
     const movAnterior = filtrarPorIntervalos(movimentacoes, intervalos.anterior)
 
-    console.log("Atual:", movAtual)
-    console.log("Anterior:", movAnterior)
+    atualizarCards(movAtual, movAnterior)
+}
+
+function calcularTotal(lista, tipo){
+    let relTotal = 0
+    lista.forEach((item) => {
+        if(item.tipo.toLowerCase() === tipo.toLowerCase()){
+           relTotal += item.valor
+        }
+    })
+
+    return relTotal
+}
+
+function calcularVariacao(atual, anterior) {
+    if(anterior === 0) return null
+    return ((atual - anterior) / Math.abs(anterior)) * 100
+}
+function rendenrizarvariacao(elemento, variacao, inverterCor = false, classeTexto = "" ) {
+    if( variacao === null) {
+        elemento.innerHTML = `<p class="${classeTexto}">--</p>` 
+        return
+    }
+
+    const icone = variacao >= 0 ? "arrow-up" : "arrow-down"
+    const sinal = variacao > 0 ? "+": ""
+    const positivo = inverterCor ? variacao <= 0 : variacao >= 0
+    const classe = positivo ? "positivo" : "negativo"
+    const texto = `${sinal}${variacao.toFixed(1).replace(".", ",")}%`
+
+    elemento.innerHTML = `
+    <i data-lucide="${icone}" class="${classe}"></i>
+    <p class="${classeTexto}">${texto}</p>
+    `
+}
+
+function atualizarCards(movAtual, movAnterior) {
+    const entradasAtual = calcularTotal(movAtual, "receita")
+    const saidasAtual = calcularTotal(movAtual, "despesa")
+    const saldoAtual = entradasAtual - saidasAtual
+
+   const  entradasAnterior = calcularTotal(movAnterior, "receita")
+   const  saidasAnterior= calcularTotal(movAnterior, "despesa")
+   const saldoAnterior = entradasAnterior - saidasAnterior
+
+   relEntradas.textContent = formatarReais(entradasAtual)
+   relSaidas.textContent = formatarReais(saidasAtual)
+   relSaldo.textContent = formatarReais(saldoAtual)
+
+   rendenrizarvariacao(varEntradas, calcularVariacao(entradasAtual, entradasAnterior))
+   rendenrizarvariacao(varSaidas, calcularVariacao(saidasAtual, saidasAnterior), true)
+   rendenrizarvariacao(varSaldo, calcularVariacao(saldoAtual, saldoAnterior), false, "porcentagem")
+
+   lucide.createIcons()
 }
 
 filtroPeriodo.addEventListener("change", atualizarRelatorios)
