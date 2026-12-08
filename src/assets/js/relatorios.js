@@ -256,10 +256,10 @@ function obterIntervalos(periodo) {
             }
         }
 
-      default:  {
+      default: {
         return{
             atual: {
-                inicio: {inicio: null , fim: null},
+                inicio: { inicio: null ,  fim: null},
                 anterior: null
             }
         }
@@ -301,7 +301,7 @@ function calcularTotal(lista, tipo){
 }
 
 function calcularVariacao(atual, anterior) {
-    if(anterior === 0) return null
+    if(anterior === 0 || atual === 0) return null
     return ((atual - anterior) / Math.abs(anterior)) * 100
 }
 function rendenrizarvariacao(elemento, variacao, inverterCor = false, classeTexto = "" ) {
