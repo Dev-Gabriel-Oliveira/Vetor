@@ -99,7 +99,6 @@
                             <option value="mes-anterior">Mês anterior</option>
                             <option value="ano-atual">Este ano</option>
                             <option value="ano-anterior">Ano anterior</option>
-                            <option value="personalizado">Personalizado</option>
                         </select>
                         <i data-lucide="chevron-down" class="seta-select"></i>
       
@@ -109,18 +108,18 @@
 
             <div class="indicadores-financeiros">
                
-                <div class="card-relatorios">
+                <div  class="card-relatorios">
                     
                    <div class="indicador-topo ">
                     <h2>Total Entradas</h2>
                     <i data-lucide="wallet-minimal"></i>
                    </div>
 
-                   <h3 class="indicador-valor">R$ 4.850,00</h3>
+                   <h3 id="rel-entradas" class="indicador-valor">R$ 4.850,00</h3>
 
-                   <div class="relatorio-porcentagem">
+                   <div class="relatorio-porcentagem" id="var-entradas">
                         <i data-lucide="arrow-up" class="positivo"></i>
-                        <p>+12%</p>
+                        <p >+12%</p>
                    </div>
                    
 
@@ -133,15 +132,13 @@
                     <i data-lucide="circle-minus"></i>
                    </div>
                    
-                   <h3 class="indicador-valor ">R$ 3.210,00</h3>
+                   <h3 class="indicador-valor" id="rel-saidas">R$ 3.210,00</h3>
 
-                   <div class="relatorio-porcentagem">
+                   <div class="relatorio-porcentagem" id="var-saidas">
                         <i data-lucide="arrow-up" class="negativo"></i>
-                        <p>+8%</p>
+                        <p >+8%</p>
                    </div>
                    
-                   
-           
                 </div>
 
                 <div class="card-relatorios">
@@ -151,7 +148,7 @@
                     <i data-lucide="chart-no-axes-column"></i>
                    </div>
                    
-                   <h3 class="indicador-valor ">R$ 1.640,00</h3>
+                   <h3 class="indicador-valor" id="rel-saldo">R$ 1.640,00</h3>
            
                 </div>
 
@@ -162,7 +159,7 @@
                     <i data-lucide="chart-no-axes-combined"></i>
                    </div>
                    
-                   <div class="relatorio-porcentagem">
+                   <div class="relatorio-porcentagem" id="var-saldo">
                         <i data-lucide="arrow-up" class="positivo"></i>
                          <p class="porcentagem">+15%</p>
                    </div>
@@ -205,12 +202,12 @@
                         <div class="area-rosca">
                             <canvas id="graficoCategoria"></canvas>
                             <div class="rosca-centro">
-                                <strong>R$ 3.210,00</strong>
+                                <strong id="total-rosca">R$ 3.210,00</strong>
                                 <span>Total de Saídas</span>
                             </div>
                         </div>
 
-                        <ul class="lista-categoria">
+                        <ul class="lista-categoria" id="lista-categoria">
                             <li><i class="bolinha cat-1"></i> <span>Alimentação</span> <b>R$ 950,00</b> <em>30%</em></li>
                             <li><i class="bolinha cat-2"></i> <span>Transporte</span> <b>R$ 640,00</b> <em>20%</em></li>
                             <li><i class="bolinha cat-3"></i> <span>Lazer</span> <b>R$ 610,00</b> <em>19%</em></li>
@@ -228,7 +225,7 @@
                         </div>
                     </div>
 
-                    <ul class="ranking">
+                    <ul class="ranking" id="ranking-despesas">
                         <li>
                             <span class="ranking-icone"><i data-lucide="utensils"></i></span>
                             <span class="ranking-nome">Alimentação</span>
@@ -282,6 +279,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script> lucide.createIcons(); </script>
+    <script src="../src/assets/js/dados.js"></script>
     <script src="../src/assets/js/relatorios.js"></script>
     <script src="../src/assets/js/script.js"></script>
 </body>

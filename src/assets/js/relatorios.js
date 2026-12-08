@@ -155,3 +155,130 @@ if (typeof Chart !== "undefined") {
         });
     }
 }
+
+
+const relEntradas = document.querySelector('#rel-entradas')
+const varEntradas = document.querySelector('#var-entradas')
+const relSaidas = document.querySelector('#rel-saidas')
+const varSaidas = document.querySelector('#var-saidas')
+const relSaldo = document.querySelector('#rel-saldo')
+const varSaldo = document.querySelector('#var-saldo')
+const filtroPeriodo = document.querySelector('#data')
+
+function converterData(dataTexto) {
+    const [dia, mes, ano] = dataTexto.split('/')
+    return new Date(ano, mes - 1, dia)
+}
+
+function obterIntervalos(periodo) {
+    const hoje = new Date()
+    const ano = hoje.getFullYear()
+    const mes = hoje.getMonth()
+    const dia = hoje.getDate()
+
+    switch (periodo) {
+        case "mes-atual":
+            return {
+                atual: {
+                    inicio: new Date(ano, mes, 1), // 01/12/2026
+                    fim: new Date(ano, mes +1, 1) //01/01/2027
+                },
+                anterior: {
+                    inicio: new Date(ano, mes -1, 1),
+                    fim: new Date(ano, mes, 1)
+                }
+            }
+        
+        case "mes-anterior": {
+            return{
+                atual: {
+                    inicio: new Date(ano, mes -1, 1),
+                    fim: new Date(ano, mes, 1)
+                },
+                anterior:{
+                    inicio: new Date(ano, mes -2, 1),
+                    fim: new Date(ano, mes -1, 1)
+                }
+            }
+        }
+
+        case "hoje": {
+            return{
+                atual: {
+                    inicio: new Date(ano,mes, dia),
+                    fim: new Date(ano,mes, +1)
+                },
+                anterior: {
+                    inicio: new Date(ano,mes, dia -1),
+                    fim: new Date(ano, mes, dia +1)
+                }
+            }
+        }
+
+        case "semana": {
+            const diaSemana = hoje.getDay()
+            const domingoAtual = dia - diaSemana
+            return{
+                atual: {
+                    inicio: new Date (ano, mes, domingoAtual ),
+                    fim: new Date (ano,mes, domingoAtual +7)
+                },
+                anterior:{
+                    inicio : new Date(ano, mes, domingoAtual -7),
+                    fim: new Date(ano, mes, domingoAtual)
+                }
+            }
+        }
+
+        case "ano-atual":{
+            return{
+                atual:{
+                    inicio: new Date(ano,0, 1),
+                    fim: new Date(ano +1, 0, 1)
+                },
+                anterior:{
+                    inicio: new Date(ano -1, 0, 1),
+                    fim: new Date(ano, 0, 1)
+                }
+            }
+        }
+
+        case "ano-anterior": {
+            return{
+                atual:{
+                    inicio: new Date(ano -1, 0, 1),
+                    fim: new Date(ano, 0, 1)
+                },
+                anterior:{
+                    inicio: new Date(ano -2, 0, 1),
+                    fim: new Date(ano -1, 0, 1)
+                }
+            }
+        }
+    }
+}
+
+function filtrarPorIntervalos(lista, intervalo) {
+    if(!intervalo )return []
+        
+
+    return lista.filter((item) => {
+           const dataItem = converterData(item.data)
+            if(intervalo.inicio && dataItem < intervalo.inicio) return false
+            if(intervalo.fim && dataItem >=  intervalo.fim) return false
+            return true
+    })
+
+}
+
+function atualizarRelatorios() {
+    const intervalos = obterIntervalos(filtroPeriodo.value)
+    const movAtual = filtrarPorIntervalos(movimentacoes, intervalos.atual)
+    const movAnterior = filtrarPorIntervalos(movimentacoes, intervalos.anterior)
+
+    console.log("Atual:", movAtual)
+    console.log("Anterior:", movAnterior)
+}
+
+filtroPeriodo.addEventListener("change", atualizarRelatorios)
+atualizarRelatorios()
