@@ -1,6 +1,8 @@
 const canvasResumo = document.getElementById("graficoResumo");
 const canvasComparativo = document.getElementById("graficoComparativo");
 const canvasCategoria = document.getElementById("graficoCategoria");
+const coresCategorias = ["#166534", "#22a35a", "#7ccf95", "#a8dfb8", "#d3efdb"];
+let graficoCategoria = null
 
 function formatarReais(valor) {
     return valor.toLocaleString("pt-BR", {
@@ -117,22 +119,21 @@ if (typeof Chart !== "undefined") {
         });
     }
 
+
     // Gráfico Por Categoria
     if (canvasCategoria) {
-        const coresCategorias = ["#166534", "#22a35a", "#7ccf95", "#a8dfb8", "#d3efdb"];
-
         const dadosCategoria = {
-            labels: ["Alimentação", "Transporte", "Lazer", "Moradia", "Outros"],
+            labels: [],
             datasets: [
                 {
-                    data: [950, 640, 610, 580, 430],
+                    data: [],
                     backgroundColor: coresCategorias,
                     borderWidth: 0
                 }
             ]
         };
 
-        new Chart(canvasCategoria, {
+       graficoCategoria = new Chart(canvasCategoria, {
             type: "doughnut",
             data: dadosCategoria,
             options: {
@@ -164,6 +165,8 @@ const varSaidas = document.querySelector('#var-saidas')
 const relSaldo = document.querySelector('#rel-saldo')
 const varSaldo = document.querySelector('#var-saldo')
 const filtroPeriodo = document.querySelector('#data')
+const totalRosca = document.querySelector('#total-rosca')
+const listaCategoria = document.querySelector('#lista-categoria')
 
 function converterData(dataTexto) {
     const [dia, mes, ano] = dataTexto.split('/')
@@ -287,6 +290,7 @@ function atualizarRelatorios() {
     const movAnterior = filtrarPorIntervalos(movimentacoes, intervalos.anterior)
 
     atualizarCards(movAtual, movAnterior)
+    atualizarCategoria(movAtual)
 }
 
 function calcularTotal(lista, tipo){
@@ -340,6 +344,81 @@ function atualizarCards(movAtual, movAnterior) {
    rendenrizarvariacao(varSaldo, calcularVariacao(saldoAtual, saldoAnterior), false, "porcentagem")
 
    lucide.createIcons()
+}
+
+//Categoria -----------------------
+
+function agruparDespesasPorCategoria(lista) {
+    let acumulador = {}
+    let totalDespesas = 0 
+
+    lista.forEach((item) => {
+        if(item.tipo.toLowerCase() === "despesa"){
+            const categoria = item.categoria
+            if(!acumulador[categoria]){
+                acumulador[categoria] = 0
+            }
+            acumulador[categoria] += item.valor
+
+            totalDespesas += item.valor
+        }
+    })
+    
+    const entradas =  Object.entries(acumulador)
+    const categorias = entradas.map(([categoria, valor])=> {
+        return {
+            categoria:categoria,
+            valor:valor,
+            porcentagem: totalDespesas > 0 ? (valor / totalDespesas) * 100 : 0
+        }
+    })
+
+    categorias.sort((a,b) => b.valor - a.valor)
+    
+    
+    return categorias
+}
+
+function atualizarCategoria(movAtual) {
+ const categorias =  agruparDespesasPorCategoria(movAtual)
+ const totalSaidas = calcularTotal(movAtual, "despesa")
+    totalRosca.textContent = formatarReais(totalSaidas)
+
+    if(categorias.length ===  0){
+        listaCategoria.innerHTML = `
+        <li>Nenhuma despesa no período</li>
+        ` 
+        if(graficoCategoria) {
+        graficoCategoria.data.labels = ["Sem despesas"]
+        graficoCategoria.data.datasets[0].data = [1]
+        graficoCategoria.data.datasets[0].backgroundColor = ["#e8eeeb"]
+        graficoCategoria.update()
+       }
+       return
+    }
+
+    listaCategoria.innerHTML = ""
+    categorias.forEach((item, index) => {
+        const cor = coresCategorias[index % coresCategorias.length]
+
+        listaCategoria.innerHTML += `
+        <li>
+        <i class="bolinha" style="background:${cor}"></i>
+        <span>${item.categoria}</span>
+        <b>${formatarReais(item.valor)}</b>
+        <em>${item.porcentagem.toFixed(0)}%</em>
+        </li>
+        `
+    })
+
+    if(graficoCategoria){
+       graficoCategoria.data.labels = categorias.map((item) => item.categoria)
+       graficoCategoria.data.datasets[0].data = categorias.map((item) =>item.valor)
+       graficoCategoria.data.datasets[0].backgroundColor = categorias.map((item, index) => coresCategorias[index % coresCategorias.length])
+       graficoCategoria.update()
+    }
+
+   
 }
 
 filtroPeriodo.addEventListener("change", atualizarRelatorios)
