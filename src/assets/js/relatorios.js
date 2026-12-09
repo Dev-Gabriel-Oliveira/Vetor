@@ -167,6 +167,18 @@ const varSaldo = document.querySelector('#var-saldo')
 const filtroPeriodo = document.querySelector('#data')
 const totalRosca = document.querySelector('#total-rosca')
 const listaCategoria = document.querySelector('#lista-categoria')
+const rankingDespesas = document.querySelector('#ranking-despesas')
+
+const iconesRanking = {
+    "alimentação": "utensils",
+    "transporte": "car",
+    "saúde": "heart-pulse",
+    "moradia": "home",
+    "renda": "briefcase",
+    "educação": "book",
+    "lazer": "gamepad-2",
+    "conta": "receipt"
+}
 
 function converterData(dataTexto) {
     const [dia, mes, ano] = dataTexto.split('/')
@@ -291,6 +303,7 @@ function atualizarRelatorios() {
 
     atualizarCards(movAtual, movAnterior)
     atualizarCategoria(movAtual)
+    atualizarRankingDespesas(movAtual)
 }
 
 function calcularTotal(lista, tipo){
@@ -419,6 +432,36 @@ function atualizarCategoria(movAtual) {
     }
 
    
+}
+
+function atualizarRankingDespesas(movAtual) {
+    const categorias = agruparDespesasPorCategoria(movAtual)
+    if(categorias.length === 0){
+        rankingDespesas.innerHTML = `
+        <li>Nenhuma despesa no período</li>
+        ` 
+        return
+    }
+
+  const topDespesas =  categorias.slice(0, 3)
+
+  rankingDespesas.innerHTML = ""
+
+  topDespesas.forEach((item) => {
+   const icone =  iconesRanking[item.categoria.toLowerCase()] || "tag"
+
+   rankingDespesas.innerHTML += `
+    <li>
+        <span class="ranking-icone"><i data-lucide="${icone}"></i></span>
+        <span class="ranking-nome">${item.categoria}</span>
+        <div class="barra"><div class="barra-preenchida" style="width:${item.porcentagem.toFixed(0)}%"></div> </div>
+        <b>${formatarReais(item.valor)}</b>
+         <em>${item.porcentagem.toFixed(0)}%</em>
+    </li>
+   `
+  })
+
+  lucide.createIcons()
 }
 
 filtroPeriodo.addEventListener("change", atualizarRelatorios)
