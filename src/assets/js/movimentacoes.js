@@ -23,6 +23,9 @@ const adicionarValor = document.querySelector('#adicionar-valor')
 const adicionarTipo = document.querySelector('#adicionar-tipo')
 const adicionarData = document.querySelector('#adicionar-data')
 const adicionarCateogira = document.querySelector('#adicionar-categoria')
+const paginacao = document.querySelector('#paginacao')
+let paginaAtual = 1
+const itensPorPagina = 5
 
 
 // Função para renderizar as movimentações na tabela
@@ -54,21 +57,35 @@ const cores = {
 function rendenrizarMovimentacoes(lista = movimentacoes) {
     tabelaMovimentacoes.innerHTML = "";
     atualizarIndicadores(lista)
-    atualizarContador(lista)
  
     if(lista.length === 0) {
+        
         tabelaMovimentacoes.innerHTML = `
             <div class="estudo-vazio">
             <i data-lucide="search-x"></i>
             <p>Nenhuma movimentação encontrada.</p>
             </div>
         `;
+        
         lucide.createIcons();
-        return
+        paginacao.innerHTML = ""
+        atualizarContador(0, 0)
+        return 
     }
+        const totalPaginas = Math.ceil(lista.length / itensPorPagina)
 
-    lista.forEach((item) => {
-     const linha = document.createElement("div")
+        if(paginaAtual > totalPaginas){
+            paginaAtual = totalPaginas
+        }
+
+        const inicio = (paginaAtual - 1) * itensPorPagina
+        const fim = inicio + itensPorPagina
+        const itensPagina = lista.slice(inicio, fim)
+
+        atualizarContador(itensPagina.length, lista.length)
+       
+    itensPagina.forEach((item) => {
+    const linha = document.createElement("div")
     linha.classList.add("linha-movimentacao")
 
        linha.innerHTML = `
@@ -94,6 +111,7 @@ function rendenrizarMovimentacoes(lista = movimentacoes) {
        `
        tabelaMovimentacoes.appendChild(linha)
     })
+    renderizarPaginacao(totalPaginas)
      lucide.createIcons()
 }
 
@@ -154,7 +172,10 @@ function converterDataInput(date) {
 }
 
 // Filtros Tipo + Categoria + Pesquisa + Ordem  combinados--------------------------------------------------------
-function aplicarFiltros() {
+function aplicarFiltros(manterPagina = false) {
+    if(!manterPagina){
+        paginaAtual = 1
+    }
     let listaFiltrada = [...movimentacoes] ;
 
     if(tipoFiltro.value !== "") {
@@ -248,19 +269,63 @@ function aplicarFiltros() {
             if(fim && dataItem >= fim) return false
             return true
         })
+
+    
     }
 
     rendenrizarMovimentacoes(listaFiltrada)
 }
 
 // Função Atualizar Contador ---------------------------------
-function atualizarContador(lista) {
-    const exibidas = lista.length;
-    const total = movimentacoes.length;
+function atualizarContador(exibidas, total) {
     const palavra = total === 1 ? "movimentação" : "movimentações";
 
     contadorMovimentacao.innerHTML = `Mostrando <strong>${exibidas}</strong> de <strong>${total}</strong> ${palavra}` 
 }
+
+//Paginação ------------------------------------------------
+
+function renderizarPaginacao(totalPaginas){
+    paginacao.innerHTML = ""
+
+    if(totalPaginas <= 1){
+        return
+    }
+
+    paginacao.innerHTML += `
+    <button type="button" class="pagina-anterior" aria-label="Pagina anterior" ${paginaAtual === 1 ? "disabled" : ""}><i data-lucide="chevron-left"></i></button>  
+    `
+    for(let i = 1; i <= totalPaginas; i++){
+    paginacao.innerHTML += `
+    <button type="button" class="pagina ${i === paginaAtual ? "ativo" : ""}" data-pagina="${i}">${i}</button>
+    `
+    }
+
+    paginacao.innerHTML += `
+        <button type="button" class="proxima-pagina" aria-label="Próxima página"  ${paginaAtual ===  totalPaginas ? "disabled" : ""}><i data-lucide="chevron-right"></i></button>
+    `
+}
+
+paginacao.addEventListener("click", (evento) => {
+    const bntPagina = evento.target.closest(".pagina")
+    const bntAnterior = evento.target.closest(".pagina-anterior")
+    const bntProxima = evento.target.closest(".proxima-pagina")
+
+    if(bntPagina){
+        paginaAtual = Number(bntPagina.dataset.pagina)
+        aplicarFiltros(true)
+    }
+
+    if(bntAnterior && !bntAnterior.disabled){
+        paginaAtual -- 
+        aplicarFiltros(true)
+    }
+
+    if(bntProxima && !bntProxima.disabled){
+        paginaAtual ++
+        aplicarFiltros(true)
+    }
+})
 
 // Indicadores Financeiros ------------------------------------
 

@@ -179,7 +179,7 @@ const iconesRanking = {
     "renda": "briefcase",
     "educação": "book",
     "lazer": "gamepad-2",
-    "conta": "receipt"
+    "contas": "receipt"
 }
 
 function converterData(dataTexto) {
@@ -274,13 +274,11 @@ function obterIntervalos(periodo) {
         }
 
       default: {
-        return{
-            atual: {
-                inicio: { inicio: null ,  fim: null},
+         return{
+             atual: { inicio: null ,  fim: null},
                 anterior: null
-            }
+           }
         }
-      }
     }  
     
 }
