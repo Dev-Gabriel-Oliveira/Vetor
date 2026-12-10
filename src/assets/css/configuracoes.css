@@ -184,6 +184,67 @@
     height: 16px;
 }
 
+.editar-nome{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.editar-nome input {
+    width: 100%;
+    max-width: 220px;
+    padding: 6px 10px;
+    border:  1px solid #d5ddd9;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.editar-nome input:focus {
+    border-color:  var(--cor-primaria);
+}
+
+.botao-acao-nome{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.botao-acao-nome svg {
+    width: 16px;
+    height: 16px;
+}
+
+.botao-acao-nome.confirmar{
+    background: #e3f6ec;
+    color: var(--cor-primaria);
+}
+
+.botao-acao-nome.confirmar:hover{
+    background: #cdecd9;
+}
+
+.botao-acao-nome.cancelar{
+    background: #ffe9ea;
+    color: var(--cor-despesa);
+}
+
+.botao-acao-nome.cancelar:hover{
+    background: #ffd4d5;
+}
+
+.escondido{
+    display: none;
+}
+
 .dados-conta{
     display: flex;
     flex-direction: column;

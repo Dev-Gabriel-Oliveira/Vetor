@@ -131,15 +131,22 @@
                 </div>
 
                 <div class="dados-usuario">
-                    <div class="avatar-usuario" aria-hidden="true">US</div>
+                    <div class="avatar-usuario" id="avatar-usuario" aria-hidden="true">US</div>
 
                     <div class="info-usuario">
-                        <div class="nome-usuario">
-                            <h3>Seu Nome / Usuário</h3>
-                            <button type="button" class="botao-editar-nome" aria-label="Editar nome">
+                        <div class="nome-usuario" id="bloco-nome-usuario">
+                            <h3 id="nome-usuario-texto">Seu Nome / Usuário</h3>
+                            <button type="button" id="btn-editar-nome" class="botao-editar-nome" aria-label="Editar nome">
                                 <i data-lucide="pencil"></i>
                             </button>
                         </div>
+
+                        <div class="editar-nome escondido" id="bloco-editar-nome">
+                            <input type="text" id="input-nome-usuario" maxlength="40" placeholder="Seu nome">
+                            <button type="button" id="btn-salvar-nome" class="botao-acao-nome confirmar" aria-label="Salvar nome"><i data-lucide="check"></i></button>
+                            <button type="button" id="btn-cancelar-nome" class="botao-acao-nome cancelar" aria-label="Cancelar edição"><i data-lucide="x"></i></button>
+                        </div>
+
                         <p class="cargo-usuario">Administrador</p>
                     </div>
                 </div>
