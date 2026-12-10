@@ -136,7 +136,7 @@
                     
                 <div class="filtro pesquisa">
                         <i data-lucide="search"></i>
-                        <input type="search" id="pesquisa" placeholder="Buscar movimentações: Sálario, Supermercado, Academia" aria-label="Buscar movimentações">
+                        <input type="search" id="pesquisa" placeholder="Buscar movimentações: Salário, Supermercado, Academia" aria-label="Buscar movimentações">
 
                         <button type="button" class="limpar-pesquisa" aria-label="Limpar caixa de pesquisa">
                             <i data-lucide="x"></i>
@@ -173,6 +173,7 @@
                             <option value="saúde">Saúde</option>
                             <option value="lazer">Lazer</option>
                             <option value="renda">Renda</option>
+                            <option value="educacao">Educação</option>
                             <option value="outros">Outros</option>
                         </select>
                         <i data-lucide="chevron-down" class="seta-select"></i>
@@ -254,10 +255,10 @@
         </main>
    
     </div>
-    <dialog class="modal">
+    <dialog class="modal" id="modal-nova-movimentacao">
         
-        <div class="modal-cabecalho">
-        <h2>Nova movimentação</h2>
+        <div class="modal-cabecalho" >
+        <h2 id="modal-titulo">Nova movimentação</h2>
         <button type="button" id="fechar" class="botao-fechar"><i data-lucide="x"></i></button>
         </div>
 
@@ -297,6 +298,21 @@
 
 
      </form>  
+    </dialog>
+
+    <dialog class="modal" id="modal-excluir">
+        <div class="modal-cabecalho">
+            <h2>Excluir movimentação</h2>
+            <button type="button" id="fechar-excluir" class="botao-fechar"><i data-lucide="x"></i></button>
+        </div>
+        
+        <p class="modal-mensagem">Tem certeza que deseja excluir <strong id="excluir-descricao"></strong>?</p>
+
+        <div class="modal-acoes">
+            <button type="button" id="cancelar-excluir" class="botao-cancelar">Cancelar</button>
+            <button type="button" id="confirmar-excluir" class="botao-confirmar-excluir">Excluir</button>
+        </div>
+        
     </dialog>
 
    <script src="https://unpkg.com/lucide@latest"></script>

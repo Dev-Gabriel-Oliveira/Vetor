@@ -94,7 +94,7 @@ function atualizarCards(lista){
       despesaCategoria.textContent = `Categoria: ${itemMaiorDespesa.categoria}`
     } else {
         maiorDespesa.textContent = formatarValores(0)
-        despesaCategoria.textContent = "Nehuma despesa"
+        despesaCategoria.textContent = "Nenhuma despesa"
     }
 
     if(itemMaiorReceita) {

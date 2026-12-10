@@ -12,8 +12,14 @@ const contadorMovimentacao = document.querySelector('.contador-movimentacao')
 const totalReceita = document.querySelector('#total-receita')
 const totalDespesa = document.querySelector('#total-despesa')
 const saldoPeriodo = document.querySelector('#saldo-periodo')
-const modal = document.querySelector('.modal')
+const modal = document.querySelector('#modal-nova-movimentacao')
 const formModal = document.querySelector('#form-movimentacao')
+const modalTitulo = document.querySelector('#modal-titulo')
+const modalExcluir = document.querySelector('#modal-excluir')
+const excluirDescricao = document.querySelector('#excluir-descricao')
+const botaoFecharExcluir = document.querySelector('#fechar-excluir')
+const botaoCancelarExcluir = document.querySelector('#cancelar-excluir')
+const botaoConfirmarExcluir = document.querySelector('#confirmar-excluir')
 const botaoFecharMovimentacao = document.querySelector('#fechar')
 const botaoNovaMovimentacao = document.querySelector('#nova-movimentacao')
 const botaoSalvarMovimentacao = document.querySelector('#salvar-movimentacao')
@@ -26,6 +32,7 @@ const adicionarCateogira = document.querySelector('#adicionar-categoria')
 const paginacao = document.querySelector('#paginacao')
 let paginaAtual = 1
 const itensPorPagina = 5
+
 
 
 // Função para renderizar as movimentações na tabela
@@ -42,6 +49,7 @@ const icone = {
     "renda": "briefcase",
     "educação": "book",
     "lazer": "gamepad-2",
+    "contas": "receipt-text"
 }
 
 const cores = {
@@ -51,7 +59,8 @@ const cores = {
     "moradia": "var(--categoria-vermelho)",
     "renda": "var(--categoria-verde)",
     "educação": "var(--categoria-laranja)",
-    "lazer": "var(--categoria-rosa)"
+    "lazer": "var(--categoria-rosa)",
+    "contas": "var(--categoria-roxo)"
 }
 
 function rendenrizarMovimentacoes(lista = movimentacoes) {
@@ -385,6 +394,7 @@ function atualizarIndicadores(lista){
 botaoNovaMovimentacao.addEventListener("click", () => {
     idEditando = null
     formModal.reset()
+    modalTitulo.textContent = "Nova movimentação"
     modal.showModal()
 })
 
@@ -438,6 +448,7 @@ formModal.addEventListener("submit", (evento) => {
 
 //Botao Acoes -----------------------
 let idEditando = null
+let idExcluindo = null
 
 function excluirMovimentacao(id){
     movimentacoes = movimentacoes.filter((item) => {
@@ -445,6 +456,14 @@ function excluirMovimentacao(id){
     })
     salvarMovimentacoes()
     aplicarFiltros()
+}
+
+function abrirModalExcluir(id){
+    const item = movimentacoes.find((item) => item.id === id)
+
+    idExcluindo = id
+    excluirDescricao.textContent = item.descricao
+    modalExcluir.showModal()
 }
 
 function editarMovimentacao(id){
@@ -457,6 +476,7 @@ function editarMovimentacao(id){
     adicionarValor.value = item.valor
     const [dia, mes, ano] = item.data.split("/")
     adicionarData.value = `${ano}-${mes}-${dia}`
+    modalTitulo.textContent = "Editar movimentação"
 
     modal.showModal()
 }
@@ -467,7 +487,7 @@ tabelaMovimentacoes.addEventListener("click", (evento) =>{
 
     if(bntExcluir){
      const id =  Number(bntExcluir.dataset.id)
-        excluirMovimentacao(id)
+        abrirModalExcluir(id)
     }
 
     if(bntEditar){
@@ -476,4 +496,22 @@ tabelaMovimentacoes.addEventListener("click", (evento) =>{
 
     }
 
+})
+
+botaoConfirmarExcluir.addEventListener("click", () => {
+    if(idExcluindo !== null){
+        excluirMovimentacao(idExcluindo)
+        idExcluindo = null
+    }
+    modalExcluir.close()
+})
+
+botaoCancelarExcluir.addEventListener("click", () => {
+   idExcluindo = null
+   modalExcluir.close()
+})
+
+botaoFecharExcluir.addEventListener("click", () => {
+    idExcluindo = null
+    modalExcluir.close()
 })
