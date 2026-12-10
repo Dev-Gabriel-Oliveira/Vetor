@@ -10,13 +10,12 @@ Ao Final do Projeto será adicionado.
 
 ## ✨ Funcionalidades
 
-- Dashboard com indicadores financeiros.
-- Visualização de saldo total, receitas, despesas e lucro líquido.
-- Gráfico de fluxo de caixa com comparação entre receitas e despesas.
-- Gráficos interativos utilizando Chart.js.
-- Formatação de valores monetários em Real brasileiro (BRL).
-- Interface responsiva para diferentes tamanhos de tela.
-- Navegação entre as seções do sistema.
+- **Dashboard**: indicadores financeiros dinâmicos (saldo total, receitas, despesas, lucro líquido e margem), resumo financeiro do mês, gráficos de fluxo de caixa e receitas x despesas (últimos 12 meses) e lista das últimas movimentações.
+- **Movimentações**: cadastro, edição e exclusão de lançamentos com modais customizados (incluindo confirmação ao excluir), filtros combinados (pesquisa, período predefinido ou personalizado, categoria, tipo e ordenação), paginação e indicadores do período filtrado.
+- **Relatórios**: análise financeira por período com comparação percentual em relação ao período anterior, gráfico de resumo financeiro, gráfico de rosca por categoria, ranking das maiores despesas e comparativo mensal (últimos 6 meses).
+- **Configurações**: salvamento de dados da empresa (com máscaras automáticas de CNPJ e telefone) e edição inline do nome do usuário com atualização automática das iniciais no avatar.
+- **Persistência local**: armazenamento dos dados no navegador utilizando `localStorage`.
+- **Experiência**: formatação de valores em Real brasileiro (BRL), gráficos interativos com Chart.js e interface responsiva para diferentes tamanhos de tela.
 
 ## 🚀 Tecnologias
 
@@ -38,17 +37,21 @@ Ao Final do Projeto será adicionado.
 
 O Vetor está em desenvolvimento e será evoluído gradualmente de uma aplicação frontend para um sistema Full Stack.
 
-- [x] Construção da interface inicial.
-- [x] Dashboard com indicadores financeiros.
-- [x] Implementação inicial dos gráficos com Chart.js.
-- [x] Responsividade do dashboard.
+- [x] Construção da interface inicial e navegação entre páginas.
+- [x] Dashboard com indicadores financeiros e gráficos dinâmicos (Chart.js).
+- [x] Responsividade das telas.
+- [x] Gerenciamento completo de movimentações (CRUD, filtros combinados, ordenação e paginação).
+- [x] Página de relatórios financeiros com filtros por período e gráficos interativos.
+- [x] Persistência local de dados no navegador (`localStorage`).
+- [x] Configurações iniciais no frontend (dados da empresa e nome do usuário).
+- [ ] Preferências do sistema e gerenciamento dinâmico de categorias.
 - [ ] Evolução do código JavaScript para TypeScript.
 - [ ] Desenvolvimento do backend com Node.js.
-- [ ] Criação de APIs para gerenciamento financeiro.
+- [ ] Criação de APIs REST para gerenciamento financeiro.
 - [ ] Integração com PostgreSQL.
 - [ ] Evolução do frontend com React.
 - [ ] Implementação de autenticação de usuários.
-- [ ] Persistência e gerenciamento completo dos dados financeiros.
+- [ ] Persistência e gerenciamento completo dos dados no servidor.
 
 ## 🎯 Objetivo
 
@@ -78,8 +81,12 @@ Controle-De-Gastos/
 │       │
 │       ├── js/
 │       │   ├── script.js
+│       │   ├── dados.js
+│       │   ├── dashboard.js
 │       │   ├── graficos.js
-│       │   └── relatorios.js
+│       │   ├── movimentacoes.js
+│       │   ├── relatorios.js
+│       │   └── configuracoes.js
 │       │
 │       └── img/
 │           └── logo.ico
@@ -109,13 +116,12 @@ Você também pode utilizar a extensão **Live Server** do Visual Studio Code pa
 
 ## 🔮 Próximos passos
 
-- Desenvolver o gerenciamento de movimentações financeiras.
-- Implementar filtros por período.
-- Criar relatórios financeiros.
-- Implementar persistência de dados.
-- Desenvolver uma API para integração com o sistema.
-- Integrar banco de dados.
-- Evoluir a aplicação para uma arquitetura Full Stack.
+- Concluir preferências do sistema (moeda padrão e notificações) e gerenciamento dinâmico de categorias em Configurações.
+- Evoluir o código JavaScript para TypeScript.
+- Desenvolver uma API REST com Node.js para integração com o sistema.
+- Integrar banco de dados PostgreSQL.
+- Implementar autenticação e gerenciamento real de conta de usuários.
+- Evoluir a aplicação para uma arquitetura Full Stack com React.
 
 ## 👨‍💻 Desenvolvedor
 
