@@ -3,6 +3,7 @@ const canvasComparativo = document.getElementById("graficoComparativo");
 const canvasCategoria = document.getElementById("graficoCategoria");
 const coresCategorias = ["#166534", "#22a35a", "#7ccf95", "#a8dfb8", "#d3efdb"];
 let graficoCategoria = null
+let graficoComparativo = null
 
 function formatarReais(valor) {
     return valor.toLocaleString("pt-BR", {
@@ -25,7 +26,7 @@ function criarOpcoes() {
             x: {
                 grid: { display: false },
                 ticks: {
-                    maxTicksLimit: 5,
+                    maxTicksLimit: 6,
                     font: { size: 11 }
                 }
             },
@@ -86,14 +87,14 @@ if (typeof Chart !== "undefined") {
         });
     }
 
-    // Gráfico Comparativo Mensal
-    if (canvasComparativo) {
+    // Gráfico Comparativo Mensal  
+       if (canvasComparativo) {
         const dadosComparativo = {
-            labels: ["Set", "Out", "Nov"],
+            labels: [],
             datasets: [
                 {
                     label: "Entradas",
-                    data: [4500, 4900, 4800],
+                    data: [],
                     borderColor: "#166534",
                     backgroundColor: "#166534",
                     borderRadius: 5,
@@ -102,7 +103,7 @@ if (typeof Chart !== "undefined") {
                 },
                 {
                     label: "Saídas",
-                    data: [3000, 2900, 3100],
+                    data: [],
                     borderColor: "#86d19a",
                     backgroundColor: "#86d19a",
                     borderRadius: 5,
@@ -112,7 +113,7 @@ if (typeof Chart !== "undefined") {
             ]
         };
 
-        new Chart(canvasComparativo, {
+   graficoComparativo = new Chart(canvasComparativo, {
             type: "bar",
             data: dadosComparativo,
             options: criarOpcoes()
@@ -304,6 +305,7 @@ function atualizarRelatorios() {
     atualizarCards(movAtual, movAnterior)
     atualizarCategoria(movAtual)
     atualizarRankingDespesas(movAtual)
+    atualizarComparativo(movimentacoes)
 }
 
 function calcularTotal(lista, tipo){
@@ -462,6 +464,65 @@ function atualizarRankingDespesas(movAtual) {
   })
 
   lucide.createIcons()
+}
+
+//Comparativo Mensal ------------------------------
+
+function agruparComparativoMensal(lista) {
+    const hoje = new Date ()
+    const arrayMeses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
+    const dados = {
+        labels: [],
+        entradas: [],
+        saidas: []
+    }
+    let encontrouMovimentacoes = false
+
+    for(let i= 5; i >= 0; i--){
+        const dataMes = new Date(hoje.getFullYear(), hoje.getMonth() -i, 1)
+        const mes = dataMes.getMonth()
+        const ano = dataMes.getFullYear()
+        let totalEntradas = 0
+        let totalSaidas = 0
+    
+    
+     lista.forEach((item) => {
+        const dataItem = converterData(item.data)
+
+        if(dataItem.getMonth() === mes && dataItem.getFullYear() === ano){
+            if(item.tipo.toLowerCase() === "receita"){
+                totalEntradas += item.valor
+            } else{
+                totalSaidas += item.valor
+            }
+        }
+      })
+
+      if(totalEntradas > 0 || totalSaidas > 0 ){
+        encontrouMovimentacoes = true 
+      }
+      if(!encontrouMovimentacoes) continue
+
+       dados.labels.push(arrayMeses[mes])
+        dados.entradas.push(totalEntradas)
+        dados.saidas.push(totalSaidas)
+      
+    }
+    return dados
+
+}
+
+function atualizarComparativo(lista){
+    if(!graficoComparativo){
+        return
+    }
+
+    const dados = agruparComparativoMensal(lista)
+    graficoComparativo.data.labels = dados.labels
+    graficoComparativo.data.datasets[0].data = dados.entradas
+    graficoComparativo.data.datasets[1].data = dados.saidas
+
+    graficoComparativo.update()
 }
 
 filtroPeriodo.addEventListener("change", atualizarRelatorios)
