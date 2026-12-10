@@ -96,29 +96,29 @@
                     <h2>Dados da Empresa</h2>
                 </div>
 
-                <form class="dados-config">
+                <form class="dados-config" id="form-empresa">
                     
                     <div class="dado">
-                        <label for="nome-empresa">Nome do Négocio</label>
-                        <input type="text" placeholder="Vetor Ltda">
+                        <label for="nome-empresa">Nome do Negócio</label>
+                        <input type="text" id="nome-empresa" placeholder="Vetor Ltda">
                     </div>
 
                     <div class="dado">
                         <label for="cnpj">CNPJ</label>
-                        <input type="text" inputmode="numeric" maxlength="18" placeholder="00.000.000/0001-00">
+                        <input type="text" id="cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0001-00">
                     </div>
 
                     <div class="dado">
                         <label for="email-empresa">E-mail de Contato</label>
-                        <input type="email" placeholder="contato@vetor.com">
+                        <input type="email" id="email-empresa" placeholder="contato@vetor.com">
                     </div>
 
                     <div class="dado">
                         <label for="telefone">Telefone</label>
-                        <input type="tel" placeholder="(11) 99999-9999">
+                        <input type="tel" id="telefone-empresa" placeholder="(11) 99999-9999" maxlength="15">
                     </div>
 
-                    <button type="submit" class="botao-config botao-salvar-dados">Salvar Alterações</button>
+                    <button type="submit" class="botao-config botao-salvar-dados" id="salvar-alteracoes">Salvar Alterações</button>
                     
                 </form>
 
@@ -265,5 +265,6 @@
     </script>
     
     <script src="../src/assets/js/script.js"></script>
+    <script src="../src/assets/js/configuracoes.js"></script>
 </body>
 </html>

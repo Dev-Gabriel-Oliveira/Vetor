@@ -105,6 +105,11 @@
     background: #cdecd9;
 }
 
+.botao-salvar-dados.salvo {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
 /* Minha conta */
 
 .dados-usuario{
