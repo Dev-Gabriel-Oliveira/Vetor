@@ -4,6 +4,7 @@ const canvasCategoria = document.getElementById("graficoCategoria");
 const coresCategorias = ["#166534", "#22a35a", "#7ccf95", "#a8dfb8", "#d3efdb"];
 let graficoCategoria = null
 let graficoComparativo = null
+let graficoResumo = null
 
 function formatarReais(valor) {
     return valor.toLocaleString("pt-BR", {
@@ -57,11 +58,11 @@ if (typeof Chart !== "undefined") {
     // Gráfico Resumo Financeiro
     if (canvasResumo) {
         const dadosResumoFinanceiro = {
-            labels: ["01/11", "08/11", "15/11", "22/11", "30/11"],
+            labels: [],
             datasets: [
                 {
                     label: "Entradas",
-                    data: [2000, 3800, 3000, 4100, 4000],
+                    data: [],
                     borderColor: "#166534",
                     backgroundColor: "rgba(22, 101, 52, 0.25)",
                     tension: 0.4,
@@ -70,7 +71,7 @@ if (typeof Chart !== "undefined") {
                 },
                 {
                     label: "Saídas",
-                    data: [1200, 1100, 1900, 2100, 1400],
+                    data: [],
                     borderColor: "#86d19a",
                     backgroundColor: "rgba(134, 209, 154, 0.5)",
                     tension: 0.4,
@@ -80,7 +81,7 @@ if (typeof Chart !== "undefined") {
             ]
         };
 
-        new Chart(canvasResumo, {
+    graficoResumo =  new Chart(canvasResumo, {
             type: "line",
             data: dadosResumoFinanceiro,
             options: criarOpcoes()
@@ -306,6 +307,7 @@ function atualizarRelatorios() {
     atualizarCategoria(movAtual)
     atualizarRankingDespesas(movAtual)
     atualizarComparativo(movimentacoes)
+    atualizarResumo(movAtual)
 }
 
 function calcularTotal(lista, tipo){
@@ -524,6 +526,63 @@ function atualizarComparativo(lista){
 
     graficoComparativo.update()
 }
+
+//Grafico Resumo ----------------
+
+function agruparResumoPorData(lista){
+    const porData = {}
+
+ lista.forEach((item) => {
+    const [dia, mes, ano] = item.data.split("/")
+    const chave = `${ano}-${mes}-${dia}` 
+
+    if(!porData[chave]) {
+        porData[chave] = {
+        label: `${dia}/${mes}`,
+        entradas:0,
+        saidas:0
+    }
+    }
+    
+
+    if(item.tipo.toLowerCase() === "receita"){
+        porData[chave].entradas += item.valor
+    }else{
+        porData[chave].saidas += item.valor
+    }
+ })
+
+    const chavesOrdenadas = Object.keys(porData).sort() 
+
+    const dados = {
+        labels: [],
+        entradas: [],
+        saidas: [],
+    }
+
+    chavesOrdenadas.forEach((chave) => {
+        dados.labels.push(porData[chave].label)
+        dados.entradas.push(porData[chave].entradas)
+        dados.saidas.push(porData[chave].saidas)
+    })
+    return dados
+}
+
+function atualizarResumo(lista){
+    if(!graficoResumo){
+        return
+    }
+
+    const dados = agruparResumoPorData(lista)
+
+    graficoResumo.data.labels = dados.labels
+    graficoResumo.data.datasets[0].data = dados.entradas
+    graficoResumo.data.datasets[1].data = dados.saidas
+    
+    graficoResumo.update()
+ }
+
+
 
 filtroPeriodo.addEventListener("change", atualizarRelatorios)
 atualizarRelatorios()
