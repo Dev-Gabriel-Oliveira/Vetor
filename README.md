@@ -6,7 +6,17 @@ A proposta é oferecer uma interface moderna, intuitiva e responsiva, reunindo i
 
 ## 🖥️ Preview
 
-Ao Final do Projeto será adicionado.
+### Dashboard
+![Dashboard do Vetor](src/assets/screenshots/Dashboard.png)
+
+### Movimentações 
+![Página de movimentações](src/assets/screenshots/Movimentacoes.png.png)
+
+### Relatórios
+![Página de relatórios](src/assets/screenshots/Relatorios.png.png)
+
+### Configurações
+![Página de configurações](src/assets/screenshots/Configuracoes.png.png)
 
 ## ✨ Funcionalidades
 
