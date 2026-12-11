@@ -111,13 +111,13 @@ Atualmente, o projeto utiliza HTML, CSS e JavaScript puro, sem necessidade de in
 1. Clone o repositório:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git https://github.com/Dev-Gabriel-Oliveira/Vetor.git
 ```
 
 2. Entre na pasta do projeto:
 
 ```bash
-cd Controle-De-Gastos
+cd Vetor
 ```
 
 3. Abra o arquivo `index.html` no navegador.
