@@ -111,7 +111,7 @@ Atualmente, o projeto utiliza HTML, CSS e JavaScript puro, sem necessidade de in
 1. Clone o repositório:
 
 ```bash
-git https://github.com/Dev-Gabriel-Oliveira/Vetor.git
+git clone https://github.com/Dev-Gabriel-Oliveira/Vetor.git
 ```
 
 2. Entre na pasta do projeto:
